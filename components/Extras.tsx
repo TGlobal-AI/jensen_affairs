@@ -37,6 +37,58 @@ export function Press() {
   );
 }
 
+/* ------------------------------------------------------------- How it works */
+
+export function HowItWorks() {
+  return (
+    <section id="how" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-20">
+      <div className="mx-auto max-w-6xl px-5">
+        <p className="reveal eyebrow">How it works</p>
+        <h2 className="reveal h2x mt-4">
+          One Jensen. <em>Two sides.</em>
+        </h2>
+        <p className="reveal lede mt-4">
+          Jensen is a made-up man with too many relationships and not enough alibis. This site
+          is a joke with two halves. Pick the one you came for.
+        </p>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <a href="#be" className="reveal nb-press block bg-paper p-7">
+            <span className="tag-be">Side A · Be Jensen</span>
+            <span className="mt-4 block font-stamp text-4xl uppercase">Manage the chaos</span>
+            <span className="mt-2 block text-lg">
+              Joke tips and tools for a man running more than one relationship.
+            </span>
+            <ul className="mt-4 space-y-1 text-lg font-bold">
+              <li>1. The dashboard: alibis, clashes, no sleep</li>
+              <li>2. The risk calculator: how close to caught</li>
+            </ul>
+            <span className="mt-5 block font-bold text-azure underline underline-offset-4">
+              Go to Be Jensen ↓
+            </span>
+          </a>
+          <a href="#dont" className="reveal nb-press block bg-paper p-7">
+            <span className="tag-dont">Side B · Don&apos;t be Jensen</span>
+            <span className="mt-4 block font-stamp text-4xl uppercase">Stop the nonsense</span>
+            <span className="mt-2 block text-lg">
+              Send Jensen a hint that his affair is about to be exposed.
+            </span>
+            <ul className="mt-4 space-y-1 text-lg font-bold">
+              <li>1. The hint machine: text him a warning</li>
+              <li>2. The quiz: check you are not him</li>
+            </ul>
+            <span className="mt-5 block font-bold text-alarm underline underline-offset-4">
+              Go to Don&apos;t be Jensen ↓
+            </span>
+          </a>
+        </div>
+        <p className="reveal mt-6 font-mono text-sm">
+          It is all pretend. Nothing here sends a real message to anyone.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ----------------------------------------------------------------- Evidence */
 
 const EXHIBITS = [
@@ -49,16 +101,15 @@ const EXHIBITS = [
 export function Evidence() {
   return (
     <section className="relative overflow-hidden border-b-[3px] border-ink bg-paper py-24">
-      <div className="dots absolute inset-0 opacity-[0.07]" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-5">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Case file #0001 · entirely staged</p>
             <h2 className="h2x mt-4">
-              The evidence <em className="!bg-alarm !text-white">so far.</em>
+              The evidence <em>so far.</em>
             </h2>
           </div>
-          <p className="nb max-w-xs rotate-2 bg-hi p-3 font-mono text-xs font-bold uppercase">
+          <p className="nb max-w-xs bg-hi p-3 font-mono text-sm font-bold">
             Stock photos. Nobody in them did anything wrong, which is more than we can say for
             Jensen.
           </p>
@@ -118,10 +169,10 @@ const TIERS = [
 export function Pricing() {
   const [nope, setNope] = useState<string | null>(null);
   return (
-    <section className="relative overflow-hidden border-b-[3px] border-ink bg-peri py-24">
+    <section className="relative overflow-hidden border-b-[3px] border-ink bg-mist py-24">
       <div className="mx-auto max-w-6xl px-5">
         <div className="reveal text-center">
-          <p className="eyebrow">Pricing</p>
+          <p className="eyebrow">Pricing · also a joke</p>
           <h2 className="mt-3 h2x">
             Simple, transparent, <em>regrettable.</em>
           </h2>
@@ -129,19 +180,19 @@ export function Pricing() {
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {TIERS.map((t) => (
-            <Tilt key={t.name} className={t.featured ? "md:-mt-5 md:rotate-1" : ""}>
+            <Tilt key={t.name} className={t.featured ? "md:-mt-5" : ""}>
             <div
               className={`nb-lg relative flex h-full flex-col p-7 ${t.featured ? "bg-hi" : "bg-paper"}`}
             >
               {t.featured && (
-                <span className="absolute -top-4 right-5 rotate-6 border-[3px] border-ink bg-pink px-2 py-0.5 font-stamp text-base text-navy uppercase">
+                <span className="absolute -top-4 right-5 rotate-6 border-[3px] border-ink bg-alarm px-2 py-0.5 font-stamp text-base text-paper uppercase">
                   Most regretted
                 </span>
               )}
               <p className="font-mono text-sm font-bold uppercase">{t.name}</p>
               <p className="mt-3 font-stamp text-5xl leading-none uppercase">{t.price}</p>
               <p className="mt-2 text-sm font-semibold">{t.sub}</p>
-              <ul className="mt-6 flex-1 space-y-2.5 text-navy/85">
+              <ul className="mt-6 flex-1 space-y-2.5 text-navy">
                 {t.perks.map((p) => (
                   <li key={p} className="flex gap-2">
                     <span className="font-bold">✗</span>
@@ -167,8 +218,12 @@ export function Pricing() {
 /* ---------------------------------------------------------------------- FAQ */
 
 const FAQS = [
+  [
+    "What is this site?",
+    "A joke with two sides. Be Jensen: pretend tools for a man juggling too many relationships. Don't be Jensen: send him a hint that he is about to be found out.",
+  ],
   ["Is this legal?", "Is anything? (Yes. It is a joke website about a cartoon man.)"],
-  ["Is Jensen a real person?", "No. Jensen is a 3D model with a moustache and poor judgement."],
+  ["Is Jensen a real person?", "No. Jensen is a made-up character and is not based on anyone. He is a 3D model with a moustache and poor judgement."],
   ["Can I get a refund?", "You can't even get forgiveness."],
   ["Does the Hint Machine really message people?", "No. It messages a cartoon phone owned by a cartoon. We checked."],
   ["Will this fix my relationship?", "Our legal team has asked us to laugh for exactly four seconds and then say no."],
@@ -177,7 +232,7 @@ const FAQS = [
 
 export function FAQ() {
   return (
-    <section className="border-b-[3px] border-ink bg-mist py-24 text-navy">
+    <section id="faq" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-24 text-navy">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 className="reveal h2x">
@@ -185,17 +240,17 @@ export function FAQ() {
           </h2>
           <div className="reveal mt-8 flex items-end gap-2">
             <Scene variant="plant" className="size-52 shrink-0" />
-            <p className="nb mb-8 rotate-2 bg-lime px-3 py-2 font-mono text-xs font-bold uppercase">
+            <p className="nb mb-8 bg-hi px-3 py-2 font-mono text-sm font-bold">
               The houseplant. It has seen everything.
             </p>
           </div>
         </div>
         <div className="reveal space-y-4">
-          {FAQS.map(([q, a], i) => (
-            <details key={q} className={`group nb bg-paper open:bg-hi ${i % 2 ? "lg:ml-6" : ""}`}>
+          {FAQS.map(([q, a]) => (
+            <details key={q} className={`group nb bg-paper`}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-xl font-bold">
                 {q}
-                <span className="grid size-9 shrink-0 place-items-center border-[3px] border-ink bg-pink font-mono text-2xl leading-none font-bold transition group-open:rotate-45">
+                <span className="grid size-9 shrink-0 place-items-center border-[3px] border-ink bg-hi font-mono text-2xl leading-none font-bold transition group-open:rotate-45">
                   +
                 </span>
               </summary>
@@ -272,7 +327,7 @@ export function Toasts() {
         <p className="font-bold">{toast.text}</p>
         <button
           onClick={() => setMuted(true)}
-          className="mt-1 text-xs text-navy/60 underline underline-offset-2"
+          className="mt-1 text-xs text-navy/70 underline underline-offset-2"
         >
           Mute Jensen&apos;s phone
         </button>

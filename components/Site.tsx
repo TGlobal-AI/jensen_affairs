@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Scene from "./Scene";
 import { Calculator, Dashboard, HintMachine, Quiz } from "./Toys";
-import { Evidence, FAQ, Footer, Press, Pricing, Toasts } from "./Extras";
+import { Evidence, FAQ, Footer, HowItWorks, Press, Pricing, Toasts } from "./Extras";
 
 export type Mode = "neutral" | "be" | "dont";
 
@@ -99,8 +99,8 @@ export default function Site() {
         )
         .fromTo(
           el,
-          { backgroundColor: "rgba(255,107,181,0)" },
-          { backgroundColor: "rgba(255,107,181,0.92)", duration: 0.2 },
+          { backgroundColor: "rgba(255,244,220,0)" },
+          { backgroundColor: "rgba(255,244,220,0.94)", duration: 0.2 },
           0,
         )
         .to(el, { opacity: 0, duration: 0.35, delay: 0.75 })
@@ -160,10 +160,16 @@ export default function Site() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
           <a href="#top" className="font-stamp text-2xl tracking-wide uppercase">
             Jensen{" "}
-            <span className="inline-block -rotate-3 border-[3px] border-ink bg-pink px-1.5">
+            <span className="inline-block border-[3px] border-ink bg-hi px-1.5">
               Affairs
             </span>
           </a>
+          <nav className="hidden items-center gap-6 text-sm font-bold md:flex">
+            <a href="#how" className="underline-offset-4 hover:underline">How it works</a>
+            <a href="#be" className="underline-offset-4 hover:underline">Be Jensen</a>
+            <a href="#dont" className="underline-offset-4 hover:underline">Don&apos;t be Jensen</a>
+            <a href="#faq" className="underline-offset-4 hover:underline">FAQ</a>
+          </nav>
           <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase">
             <button
               onClick={() => choose("be")}
@@ -190,23 +196,23 @@ export default function Site() {
         <div className="dots absolute inset-0 opacity-[0.08]" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-12 lg:grid-cols-[1.08fr_0.92fr] lg:py-16">
           <div>
-            <p className="hero-in eyebrow -rotate-2">Discreet-ish consultancy · Est. last Tuesday</p>
+            <p className="hero-in eyebrow">A parody in two halves</p>
             <h1 className="mt-6 font-stamp text-[clamp(3.2rem,8.4vw,7.4rem)] leading-[0.9] uppercase">
               {"Your love life is".split(" ").map((w, i) => (
                 <span key={i} className="hero-word inline-block pr-[0.22em]">
                   {w}
                 </span>
               ))}
-              <span className="hero-word inline-block -rotate-2 border-4 border-ink bg-pink px-[0.12em] pt-[0.04em] shadow-[8px_8px_0_var(--ink)]">
+              <span className="hero-word inline-block -rotate-1 border-4 border-ink bg-hi px-[0.12em] pt-[0.04em] shadow-[8px_8px_0_var(--ink)]">
                 complicated.
               </span>
             </h1>
-            <p className="hero-in mt-7 inline-block rotate-1 border-4 border-ink bg-hi px-4 pt-2 pb-1 font-stamp text-4xl uppercase shadow-[8px_8px_0_var(--ink)] sm:text-6xl">
+            <p className="hero-in mt-7 inline-block bg-ink px-4 pt-2 pb-1 font-stamp text-4xl text-paper uppercase sm:text-5xl">
               We make it worse.
             </p>
-            <p className="hero-in mt-7 max-w-md text-lg">
-              One man. Two terrible options. Choose wisely, or at least choose quickly:{" "}
-              <b>he is sweating.</b>
+            <p className="hero-in lede mt-7">
+              Meet Jensen: a made-up man with too many relationships and not enough alibis.{" "}
+              <b>Pick a side.</b>
             </p>
 
             <div className="mt-8 grid max-w-xl gap-5 sm:grid-cols-2">
@@ -219,7 +225,7 @@ export default function Site() {
           <div className="hero-in relative mx-auto w-full max-w-xl">
             <div
               className={`nb-lg relative aspect-[10/11] overflow-hidden transition-colors duration-300 ${
-                show === "dont" ? "bg-alarm" : show === "be" ? "bg-lime" : "bg-peri"
+                show === "dont" ? "bg-alarm" : show === "be" ? "bg-azure" : "bg-peri"
               }`}
             >
               <div className="burst absolute -inset-1/2" aria-hidden />
@@ -229,23 +235,15 @@ export default function Site() {
                 <span className="hidden shrink-0 sm:inline">He&apos;s watching you</span>
               </p>
             </div>
-            <span className="absolute -top-5 -right-3 rotate-12 border-[3px] border-ink bg-lime px-3 py-1 font-stamp text-lg uppercase shadow-[4px_4px_0_var(--ink)] sm:-right-6">
+            <span className="absolute -top-5 -right-3 rotate-6 border-[3px] border-ink bg-hi px-3 py-1 font-stamp text-lg uppercase shadow-[4px_4px_0_var(--ink)] sm:-right-6">
               100% fictional
-            </span>
-            <span className="absolute -bottom-8 -left-4 grid size-28 place-items-center sm:-left-10">
-              <span className="spin-slow absolute inset-0 rounded-full border-[3px] border-ink bg-pink [clip-path:polygon(50%_0%,61%_12%,77%_6%,80%_22%,96%_26%,90%_41%,100%_54%,87%_63%,90%_79%,74%_80%,66%_95%,52%_86%,38%_96%,30%_81%,14%_82%,16%_66%,2%_57%,11%_44%,3%_29%,19%_24%,21%_8%,37%_13%)]" />
-              <span className="relative -rotate-12 text-center font-stamp text-sm leading-none uppercase">
-                Now with
-                <br />
-                extra regret
-              </span>
             </span>
           </div>
         </div>
       </section>
 
       <Press />
-      <Evidence />
+      <HowItWorks />
 
       <Dashboard />
       <Calculator />
@@ -253,8 +251,8 @@ export default function Site() {
       <div className="tape h-6 border-b-[3px] border-ink" />
       <HintMachine />
       <Quiz />
-      <div className="tape h-6 border-b-[3px] border-ink" />
 
+      <Evidence />
       <Pricing />
       <FAQ />
 
@@ -263,7 +261,7 @@ export default function Site() {
         <img
           src="/photos/motel.jpg"
           alt=""
-          className="absolute inset-0 size-full object-cover opacity-55"
+          className="absolute inset-0 size-full object-cover opacity-35"
           loading="lazy"
         />
         <div className="relative">
@@ -327,14 +325,17 @@ function ChoiceCard({
               : "bg-paper hover:bg-alarm hover:text-paper"
         }`}
       >
-        <span className="font-mono text-[11px] font-bold tracking-wider uppercase">
-          {be ? "Option A · bad idea" : "Option B · good idea"}
-        </span>
+        <span className="font-mono text-xs font-bold uppercase">{be ? "Side A" : "Side B"}</span>
         <span className="mt-1 block font-stamp text-4xl leading-none uppercase">
           {be ? "Be Jensen" : "Don't be Jensen"}
         </span>
-        <span className="mt-2 block text-sm font-bold underline underline-offset-4">
-          {be ? "Enter the dashboard →" : "Send a hint →"}
+        <span className="mt-2 block text-base leading-snug">
+          {be
+            ? "Joke tips and tools for managing an affair."
+            : "Send him a hint that he is about to be caught."}
+        </span>
+        <span className="mt-3 block text-sm font-bold underline underline-offset-4">
+          {be ? "See the tools →" : "Send a hint →"}
         </span>
       </button>
     </div>

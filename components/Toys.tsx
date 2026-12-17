@@ -3,12 +3,6 @@
 import { useState } from "react";
 import Scene, { Tilt } from "./Scene";
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="eyebrow">{children}</p>
-  );
-}
-
 /* ---------------------------------------------------------------- Dashboard */
 
 const STATS = [
@@ -29,26 +23,26 @@ const CAL = ["Dinner (A)", "Dinner (B)", "“Gym”", "Work late", "Anniversary?
 
 export function Dashboard() {
   return (
-    <section id="be" className="relative scroll-mt-16 overflow-hidden border-b-[3px] border-ink bg-hi py-24">
+    <section id="be" className="relative scroll-mt-16 overflow-hidden border-b-[3px] border-ink bg-mist py-24">
       <Scene variant="phone" className="absolute top-8 right-[6%] hidden size-64 lg:block" />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="reveal max-w-2xl">
-          <Eyebrow>Be Jensen · Affair Management Suite™</Eyebrow>
+          <p className="tag-be">Be Jensen · Tool 1 of 2 · The dashboard</p>
           <h2 className="mt-3 h2x">
-            Everything is <em className="!bg-pink">under control.</em>
+            Everything is <em>under control.</em>
           </h2>
-          <p className="mt-4 text-navy/85">
-            A real-time dashboard for a man with no real time. All figures are made up, like
+          <p className="lede mt-4">
+            This is what Jensen&apos;s life looks like from the inside. A real-time dashboard for a man with no real time. All figures are made up, like
             most of what he says.
           </p>
         </div>
 
         <div className="reveal mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((s, i) => (
+          {STATS.map((s) => (
             <Tilt key={s.label}>
-              <div className={`nb h-full p-5 ${["bg-paper", "bg-pink", "bg-lime", "bg-peri"][i]}`}>
+              <div className={`nb h-full p-5 bg-paper`}>
                 <p className="font-mono text-xs font-bold tracking-wider uppercase">{s.label}</p>
-                <p className="mt-2 font-stamp text-7xl leading-none">{s.value}</p>
+                <p className="mt-2 font-stamp text-7xl leading-none text-azure">{s.value}</p>
                 <p className="mt-2 text-sm font-semibold">{s.note}</p>
               </div>
             </Tilt>
@@ -68,7 +62,7 @@ export function Dashboard() {
                   <div
                     key={i}
                     className={`flex aspect-square flex-col justify-between border-2 border-ink p-1 text-[9px] leading-tight font-semibold sm:text-[10px] ${
-                      calm ? "bg-lime text-navy" : i % 3 === 0 ? "bg-pink text-navy" : "bg-alarm text-paper"
+                      calm ? "bg-hi text-navy" : "bg-azure text-paper"
                     }`}
                   >
                     <span className="font-bold">{i + 1}</span>
@@ -92,7 +86,7 @@ export function Dashboard() {
                   </div>
                   <div className="mt-1.5 h-5 border-[3px] border-ink bg-paper">
                     <div
-                      className={`h-full border-r-[3px] border-ink ${a.pct > 80 ? "bg-alarm" : "bg-azure"}`}
+                      className={`h-full border-r-[3px] border-ink bg-azure`}
                       style={{ width: `${a.pct}%` }}
                     />
                   </div>
@@ -134,22 +128,20 @@ export function Calculator() {
           : "The houseplant is drafting a statement.";
 
   return (
-    <section className="border-b-[3px] border-ink bg-pink py-24 text-navy">
+    <section className="border-b-[3px] border-ink bg-paper py-24 text-navy">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
         <div className="reveal">
-          <p className="eyebrow">
-            Scientifically meaningless
-          </p>
+          <p className="tag-be">Be Jensen · Tool 2 of 2 · Risk calculator</p>
           <h2 className="mt-3 h2x">
             The Affair Risk <span className="hl">Calculator</span>
           </h2>
-          <p className="mt-4 max-w-md text-navy/85">
-            Three inputs. One algorithm. Zero good news. Our model has never once returned a
+          <p className="lede mt-4">
+            Move the sliders, press the button, find out how close Jensen is to getting caught. Three inputs. One algorithm. Zero good news. Our model has never once returned a
             comforting number and we are very proud of it.
           </p>
           <div className="mt-6 flex items-center gap-2">
             <Scene variant="cat" className="size-40 shrink-0" />
-            <p className="nb -rotate-2 bg-paper px-3 py-2 font-mono text-xs font-bold uppercase">
+            <p className="nb bg-paper px-3 py-2 font-mono text-sm font-bold">
               The cat already ran the numbers.
             </p>
           </div>
@@ -180,7 +172,7 @@ export function Calculator() {
 
           <div className="mt-7 min-h-32 nb bg-mist p-5 text-center" aria-live="polite">
             {result === null ? (
-              <p className="pt-6 text-navy/60">Awaiting bad decisions…</p>
+              <p className="pt-6 text-navy/70">Awaiting bad decisions…</p>
             ) : (
               <>
                 <p className="font-stamp text-8xl leading-none text-alarm [text-shadow:4px_4px_0_#111]">{result}%</p>
@@ -242,17 +234,15 @@ export function HintMachine() {
 
   return (
     <section id="dont" className="relative scroll-mt-16 overflow-hidden border-b-[3px] border-ink bg-navy py-24 text-paper">
-      <img src="/photos/rain.jpg" alt="" className="absolute inset-0 size-full object-cover opacity-60" loading="lazy" />
+      <img src="/photos/rain.jpg" alt="" className="absolute inset-0 size-full object-cover opacity-30" loading="lazy" />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="reveal max-w-2xl">
-          <p className="eyebrow">
-            Don&apos;t be Jensen · The Hint Machine
-          </p>
+          <p className="tag-dont">Don&apos;t be Jensen · Tool 1 of 2 · The hint machine</p>
           <h2 className="mt-3 h2x">
             Someone has to <em className="!bg-alarm !text-white">tell him.</em>
           </h2>
-          <p className="mt-4 text-paper">
-            Pick a hint. Watch it land. Enjoy the panic. This is a demo starring a cartoon:
+          <p className="lede mt-4 text-paper">
+            Think Jensen should stop? Tell him he&apos;s about to be found out. Pick a hint. Watch it land. Enjoy the panic. This is a demo starring a cartoon:
             nothing is sent to anyone, anywhere.
           </p>
         </div>
@@ -296,9 +286,9 @@ export function HintMachine() {
           <div className="reveal on-dark mx-auto w-72 -rotate-2 rounded-[2.2rem] border-[5px] border-navy bg-mist p-3 shadow-[10px_10px_0_var(--ink)]">
             <div className="mx-auto mb-3 h-5 w-24 rounded-full bg-navy" />
             <div className="flex h-96 flex-col gap-2 overflow-y-auto rounded-b-[1.4rem] border-[3px] border-navy bg-sky p-3 text-sm text-navy">
-              <p className="text-center text-[11px] text-navy/60">Unknown number · today</p>
+              <p className="text-center text-[11px] text-navy/70">Unknown number · today</p>
               {sent.length === 0 && (
-                <p className="m-auto text-center text-navy/60">
+                <p className="m-auto text-center text-navy/70">
                   Jensen&apos;s phone is quiet.
                   <br />
                   Too quiet.
@@ -321,12 +311,12 @@ export function HintMachine() {
           </div>
 
           <div className="reveal relative mx-auto hidden lg:block">
-            <div className="on-dark nb relative size-72 overflow-hidden bg-pink">
+            <div className="on-dark nb relative size-72 overflow-hidden bg-peri">
               <div className="burst absolute -inset-1/2" aria-hidden />
               <Scene variant="mascot" mood={sent.length && !done ? "panic" : "idle"} className="absolute inset-0" />
             </div>
             {done && (
-              <span className="absolute -top-4 left-1/2 -translate-x-1/2 -rotate-6 border-4 border-navy bg-lime px-3 py-1 font-stamp text-2xl whitespace-nowrap text-navy uppercase">
+              <span className="absolute -top-4 left-1/2 -translate-x-1/2 -rotate-6 border-4 border-navy bg-hi px-3 py-1 font-stamp text-2xl whitespace-nowrap text-navy uppercase">
                 Reformed
               </span>
             )}
@@ -376,14 +366,15 @@ export function Quiz() {
   const rank = RANKS.find((r) => score <= r.max) ?? RANKS[RANKS.length - 1];
 
   return (
-    <section className="border-b-[3px] border-ink bg-lime py-24 text-navy">
+    <section className="border-b-[3px] border-ink bg-mist py-24 text-navy">
       <div className="mx-auto max-w-3xl px-5 text-center">
-        <p className="reveal eyebrow">
-          A dramatic five-question quiz
-        </p>
+        <p className="reveal tag-dont">Don&apos;t be Jensen · Tool 2 of 2 · The quiz</p>
         <h2 className="reveal mt-3 h2x">
           How suspicious <em>are</em> you?
         </h2>
+        <p className="reveal lede mx-auto mt-4">
+          Five quick questions to check you are not turning into Jensen yourself.
+        </p>
 
         <div className="reveal nb-lg mt-10 bg-paper p-7 text-left text-navy sm:p-10">
           {step < QUESTIONS.length ? (
@@ -396,7 +387,7 @@ export function Quiz() {
                   {QUESTIONS.map((_, i) => (
                     <i
                       key={i}
-                      className={`block h-3 w-6 border-2 border-ink ${i <= step ? "bg-pink" : "bg-paper"}`}
+                      className={`block h-3 w-6 border-2 border-ink ${i <= step ? "bg-alarm" : "bg-paper"}`}
                     />
                   ))}
                 </span>
@@ -416,12 +407,12 @@ export function Quiz() {
             </>
           ) : (
             <div className="text-center" aria-live="polite">
-              <p className="text-xs tracking-[0.3em] text-navy/60 uppercase">Your official rank</p>
-              <p className="mt-3 inline-block -rotate-3 border-[6px] border-ink bg-pink px-5 py-1 font-stamp text-5xl uppercase shadow-[8px_8px_0_var(--ink)] sm:text-7xl">
+              <p className="text-xs tracking-[0.3em] text-navy/70 uppercase">Your official rank</p>
+              <p className="mt-3 inline-block -rotate-3 border-[6px] border-ink bg-hi px-5 py-1 font-stamp text-5xl uppercase shadow-[8px_8px_0_var(--ink)] sm:text-7xl">
                 {rank.name}
               </p>
               <p className="mt-6 text-2xl font-bold">{rank.line}</p>
-              <p className="mt-2 text-sm text-navy/60">Suspicion score: {score} / 10</p>
+              <p className="mt-2 text-sm text-navy/70">Suspicion score: {score} / 10</p>
               <button
                 onClick={() => setAnswers([])}
                 className="nb-btn mt-6 bg-hi px-6 py-3 text-xl"
