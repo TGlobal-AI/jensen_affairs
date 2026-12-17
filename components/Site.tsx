@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Scene from "./Scene";
-import { Calculator, Dashboard, HintMachine, Quiz } from "./Toys";
+import { Calculator, Dashboard, HintCards, HintMachine, Playbook, Quiz } from "./Toys";
 import { Evidence, FAQ, Footer, HowItWorks, Press, Pricing, Toasts } from "./Extras";
 
 export type Mode = "neutral" | "be" | "dont";
@@ -211,8 +211,8 @@ export default function Site() {
               We make it worse.
             </p>
             <p className="hero-in lede mt-7">
-              Meet Jensen: a made-up man with too many relationships and not enough alibis.{" "}
-              <b>Pick a side.</b>
+              Jensen runs a big job and a very complicated love life at the same time. Learn how to
+              manage it all, or help stop the next one. <b>Pick a side.</b>
             </p>
 
             <div className="mt-8 grid max-w-xl gap-5 sm:grid-cols-2">
@@ -245,10 +245,12 @@ export default function Site() {
       <Press />
       <HowItWorks />
 
+      <Playbook />
       <Dashboard />
       <Calculator />
 
       <div className="tape h-6 border-b-[3px] border-ink" />
+      <HintCards />
       <HintMachine />
       <Quiz />
 
@@ -331,11 +333,11 @@ function ChoiceCard({
         </span>
         <span className="mt-2 block text-base leading-snug">
           {be
-            ? "Joke tips and tools for managing an affair."
-            : "Send him a hint that he is about to be caught."}
+            ? "How to manage work, a love life and your affairs."
+            : "We don't support him. Send a Jensen you know a hint."}
         </span>
         <span className="mt-3 block text-sm font-bold underline underline-offset-4">
-          {be ? "See the tools →" : "Send a hint →"}
+          {be ? "Learn the playbook →" : "Send a hint →"}
         </span>
       </button>
     </div>

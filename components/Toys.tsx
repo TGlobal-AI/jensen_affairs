@@ -3,6 +3,70 @@
 import { useState } from "react";
 import Scene, { Tilt } from "./Scene";
 
+/* ----------------------------------------------------------------- Playbook */
+
+const RULES = [
+  {
+    t: "One calendar. Colour-coded.",
+    d: "Work in blue, love life in red. If two reds touch, cancel one and blame work.",
+  },
+  {
+    t: "Names are a liability.",
+    d: "Call everyone “you”. It has never once been the wrong name.",
+  },
+  {
+    t: "Rotate your alibis.",
+    d: "“Working late” holds for three uses a week. After that, try actually working late.",
+  },
+  {
+    t: "One phone is a choice. Three is a lifestyle.",
+    d: "Label them. Never charge them in the same room.",
+  },
+  {
+    t: "Schedule the guilt.",
+    d: "Tuesdays, 4:00 to 4:15pm. Put it in the calendar like any other meeting.",
+  },
+  {
+    t: "Sleep is a rumour.",
+    d: "You run a team, a love life and two anniversaries. Something had to go.",
+  },
+];
+
+export function Playbook() {
+  return (
+    <section id="be" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="reveal max-w-3xl">
+          <p className="tag-be">Be Jensen · Step 1 of 3 · The playbook</p>
+          <h2 className="h2x mt-3">
+            How to <em>manage it all.</em>
+          </h2>
+          <p className="lede mt-4">
+            Being Jensen is a management job: a full-time career, a love life, and the affairs in
+            between. Here are the six rules. None of them are good advice.
+          </p>
+        </div>
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {RULES.map((r, i) => (
+            <li key={r.t} className="reveal">
+              <Tilt className="h-full">
+                <div className="nb h-full bg-paper p-6">
+                  <p className="font-stamp text-6xl leading-none text-azure">0{i + 1}</p>
+                  <p className="mt-3 text-xl leading-snug font-bold">{r.t}</p>
+                  <p className="mt-2">{r.d}</p>
+                </div>
+              </Tilt>
+            </li>
+          ))}
+        </ol>
+        <p className="reveal nb mt-8 inline-block bg-hi px-4 py-3 font-bold">
+          Management verdict: this is a second full-time job. Side B is cheaper.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------------------------------------------------------- Dashboard */
 
 const STATS = [
@@ -23,17 +87,17 @@ const CAL = ["Dinner (A)", "Dinner (B)", "“Gym”", "Work late", "Anniversary?
 
 export function Dashboard() {
   return (
-    <section id="be" className="relative scroll-mt-16 overflow-hidden border-b-[3px] border-ink bg-mist py-24">
+    <section className="relative overflow-hidden border-b-[3px] border-ink bg-mist py-24">
       <Scene variant="phone" className="absolute top-8 right-[6%] hidden size-64 lg:block" />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="reveal max-w-2xl">
-          <p className="tag-be">Be Jensen · Tool 1 of 2 · The dashboard</p>
+          <p className="tag-be">Be Jensen · Step 2 of 3 · Your dashboard</p>
           <h2 className="mt-3 h2x">
             Everything is <em>under control.</em>
           </h2>
           <p className="lede mt-4">
-            This is what Jensen&apos;s life looks like from the inside. A real-time dashboard for a man with no real time. All figures are made up, like
-            most of what he says.
+            This is your week once you are running a job and a love life this complicated. A real-time dashboard for a man with no real time. All figures are made up, like
+            most of your alibis.
           </p>
         </div>
 
@@ -131,12 +195,12 @@ export function Calculator() {
     <section className="border-b-[3px] border-ink bg-paper py-24 text-navy">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
         <div className="reveal">
-          <p className="tag-be">Be Jensen · Tool 2 of 2 · Risk calculator</p>
+          <p className="tag-be">Be Jensen · Step 3 of 3 · Risk calculator</p>
           <h2 className="mt-3 h2x">
             The Affair Risk <span className="hl">Calculator</span>
           </h2>
           <p className="lede mt-4">
-            Move the sliders, press the button, find out how close Jensen is to getting caught. Three inputs. One algorithm. Zero good news. Our model has never once returned a
+            Move the sliders, press the button, find out how close you are to getting caught. Three inputs. One algorithm. Zero good news. Our model has never once returned a
             comforting number and we are very proud of it.
           </p>
           <div className="mt-6 flex items-center gap-2">
@@ -217,6 +281,70 @@ function Slider({
   );
 }
 
+/* --------------------------------------------------------------- Hint cards */
+
+const CARDS = [
+  "Friendly heads-up: you are not as subtle as you think. Don't be Jensen.",
+  "People are starting to notice. Might be time to stop. Don't be Jensen.",
+  "Nobody goes to the gym at 11pm in a suit. Don't be Jensen.",
+  "This is your one free hint. Sort it out and come clean. Don't be Jensen.",
+];
+
+export function HintCards() {
+  const [copied, setCopied] = useState<number | null>(null);
+
+  const copy = async (i: number) => {
+    try {
+      await navigator.clipboard.writeText(CARDS[i]);
+      setCopied(i);
+      setTimeout(() => setCopied(null), 1800);
+    } catch {
+      /* clipboard blocked: the text is on screen to copy by hand */
+    }
+  };
+  const share = (i: number) => {
+    if (navigator.share) navigator.share({ text: CARDS[i] }).catch(() => {});
+    else copy(i);
+  };
+
+  return (
+    <section id="dont" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="reveal max-w-3xl">
+          <p className="tag-dont">Don&apos;t be Jensen · Step 1 of 3 · Send a hint</p>
+          <h2 className="h2x mt-3">
+            We don&apos;t <em>support</em> Jensen.
+          </h2>
+          <p className="lede mt-4">
+            Know someone who is being a Jensen? Give them a nudge before it all comes out. Pick a
+            card, then send it yourself.
+          </p>
+        </div>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+          {CARDS.map((c, i) => (
+            <li key={c} className="reveal nb flex flex-col bg-paper p-6">
+              <p className="font-mono text-xs font-bold uppercase">Hint card {i + 1}</p>
+              <p className="mt-2 flex-1 text-2xl leading-snug font-bold">{c}</p>
+              <div className="mt-5 flex gap-3">
+                <button onClick={() => copy(i)} className="nb-btn bg-hi px-5 py-2 text-lg">
+                  {copied === i ? "Copied" : "Copy"}
+                </button>
+                <button onClick={() => share(i)} className="nb-btn bg-alarm px-5 py-2 text-lg text-paper">
+                  Share
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="reveal mt-6 max-w-2xl font-mono text-sm">
+          You send it, from your own phone, under your own name. This site sends nothing, stores
+          nothing and names nobody.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------- Hint machine */
 
 const HINTS = [
@@ -233,16 +361,16 @@ export function HintMachine() {
   const done = sent.length === HINTS.length;
 
   return (
-    <section id="dont" className="relative scroll-mt-16 overflow-hidden border-b-[3px] border-ink bg-navy py-24 text-paper">
+    <section className="relative overflow-hidden border-b-[3px] border-ink bg-navy py-24 text-paper">
       <img src="/photos/rain.jpg" alt="" className="absolute inset-0 size-full object-cover opacity-30" loading="lazy" />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="reveal max-w-2xl">
-          <p className="tag-dont">Don&apos;t be Jensen · Tool 1 of 2 · The hint machine</p>
+          <p className="tag-dont">Don&apos;t be Jensen · Step 2 of 3 · Practice round</p>
           <h2 className="mt-3 h2x">
             Someone has to <em className="!bg-alarm !text-white">tell him.</em>
           </h2>
           <p className="lede mt-4 text-paper">
-            Think Jensen should stop? Tell him he&apos;s about to be found out. Pick a hint. Watch it land. Enjoy the panic. This is a demo starring a cartoon:
+            Not ready to send a real one? Practise on our cartoon Jensen first. Pick a hint. Watch it land. Enjoy the panic. This is a demo starring a cartoon:
             nothing is sent to anyone, anywhere.
           </p>
         </div>
@@ -368,7 +496,7 @@ export function Quiz() {
   return (
     <section className="border-b-[3px] border-ink bg-mist py-24 text-navy">
       <div className="mx-auto max-w-3xl px-5 text-center">
-        <p className="reveal tag-dont">Don&apos;t be Jensen · Tool 2 of 2 · The quiz</p>
+        <p className="reveal tag-dont">Don&apos;t be Jensen · Step 3 of 3 · The quiz</p>
         <h2 className="reveal mt-3 h2x">
           How suspicious <em>are</em> you?
         </h2>

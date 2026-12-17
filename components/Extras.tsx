@@ -48,19 +48,20 @@ export function HowItWorks() {
           One Jensen. <em>Two sides.</em>
         </h2>
         <p className="reveal lede mt-4">
-          Jensen is a made-up man with too many relationships and not enough alibis. This site
+          Jensen is a made-up man who runs a big job and far too many relationships. This site
           is a joke with two halves. Pick the one you came for.
         </p>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <a href="#be" className="reveal nb-press block bg-paper p-7">
             <span className="tag-be">Side A · Be Jensen</span>
-            <span className="mt-4 block font-stamp text-4xl uppercase">Manage the chaos</span>
+            <span className="mt-4 block font-stamp text-4xl uppercase">Learn to manage it all</span>
             <span className="mt-2 block text-lg">
-              Joke tips and tools for a man running more than one relationship.
+              How to become Jensen: juggling work, a love life and your affairs.
             </span>
             <ul className="mt-4 space-y-1 text-lg font-bold">
-              <li>1. The dashboard: alibis, clashes, no sleep</li>
-              <li>2. The risk calculator: how close to caught</li>
+              <li>1. The playbook: six rules of management</li>
+              <li>2. Your dashboard: alibis, clashes, no sleep</li>
+              <li>3. The risk calculator: how close to caught</li>
             </ul>
             <span className="mt-5 block font-bold text-azure underline underline-offset-4">
               Go to Be Jensen ↓
@@ -68,13 +69,14 @@ export function HowItWorks() {
           </a>
           <a href="#dont" className="reveal nb-press block bg-paper p-7">
             <span className="tag-dont">Side B · Don&apos;t be Jensen</span>
-            <span className="mt-4 block font-stamp text-4xl uppercase">Stop the nonsense</span>
+            <span className="mt-4 block font-stamp text-4xl uppercase">Stop the next Jensen</span>
             <span className="mt-2 block text-lg">
-              Send Jensen a hint that his affair is about to be exposed.
+              We don&apos;t support Jensen. Know one? Hint that it is about to come out.
             </span>
             <ul className="mt-4 space-y-1 text-lg font-bold">
-              <li>1. The hint machine: text him a warning</li>
-              <li>2. The quiz: check you are not him</li>
+              <li>1. Hint cards: pick one and send it yourself</li>
+              <li>2. Practice round: try it on cartoon Jensen</li>
+              <li>3. The quiz: check you are not him</li>
             </ul>
             <span className="mt-5 block font-bold text-alarm underline underline-offset-4">
               Go to Don&apos;t be Jensen ↓
@@ -82,7 +84,7 @@ export function HowItWorks() {
           </a>
         </div>
         <p className="reveal mt-6 font-mono text-sm">
-          It is all pretend. Nothing here sends a real message to anyone.
+          The site itself never sends a message to anyone. Hint cards go out only if you send them.
         </p>
       </div>
     </section>
@@ -220,12 +222,12 @@ export function Pricing() {
 const FAQS = [
   [
     "What is this site?",
-    "A joke with two sides. Be Jensen: pretend tools for a man juggling too many relationships. Don't be Jensen: send him a hint that he is about to be found out.",
+    "A joke with two sides. Be Jensen: how to manage work, a love life and your affairs. Don't be Jensen: we don't support him, so you can send a Jensen you know a hint.",
   ],
   ["Is this legal?", "Is anything? (Yes. It is a joke website about a cartoon man.)"],
   ["Is Jensen a real person?", "No. Jensen is a made-up character and is not based on anyone. He is a 3D model with a moustache and poor judgement."],
   ["Can I get a refund?", "You can't even get forgiveness."],
-  ["Does the Hint Machine really message people?", "No. It messages a cartoon phone owned by a cartoon. We checked."],
+  ["Does the Hint Machine really message people?", "No. The practice round messages a cartoon phone. The hint cards are just text you copy or share yourself."],
   ["Will this fix my relationship?", "Our legal team has asked us to laugh for exactly four seconds and then say no."],
   ["How do I cancel?", "Close the tab. Then call your mother. She worries."],
 ];
@@ -271,8 +273,8 @@ export function Footer() {
       <p className="font-stamp text-[clamp(3rem,13vw,11rem)] leading-none uppercase">Jensen Affairs</p>
       <p className="mx-auto mt-4 max-w-xl font-semibold">
         This is satire. Jensen is a fictional cartoon character and any resemblance to real
-        persons, living or sweating, is coincidental. Nothing on this site sends messages or
-        gives real advice. Please don&apos;t be him.
+        persons, living or sweating, is coincidental. This site sends no messages and
+        gives no real advice. Please don&apos;t be him.
       </p>
       <p className="mt-4 font-mono text-[11px] uppercase">
         Photos via Pexels: Steven Van Elk, AS Photography, Milada Vigerova, Julian Dahl
