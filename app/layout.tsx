@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Anton, Fraunces, Inter } from "next/font/google";
+import { Anton, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Fraunces({
-  variable: "--font-fraunces",
+const display = Space_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
-  style: ["normal", "italic"],
 });
 
-const body = Inter({
-  variable: "--font-inter",
+const body = Space_Mono({
+  variable: "--font-spacemono",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 const stamp = Anton({

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Scene, { Tilt } from "./Scene";
 
 /* -------------------------------------------------------------------- Press */
 
@@ -16,17 +17,71 @@ const PRESS = [
 export function Press() {
   const row = [...PRESS, ...PRESS];
   return (
-    <section className="border-y border-navy/10 bg-mist py-6" aria-label="Fake press quotes">
-      <p className="mb-4 text-center text-[11px] tracking-[0.35em] text-navy/40 uppercase">
+    <section className="border-b-[3px] border-ink bg-ink py-6 text-paper" aria-label="Fake press quotes">
+      <p className="mb-4 text-center font-mono text-[11px] font-bold tracking-[0.3em] text-hi uppercase">
         As not featured in
       </p>
       <div className="overflow-hidden">
         <div className="marquee flex w-max gap-12 pr-12">
           {row.map((p, i) => (
             <figure key={i} className="flex shrink-0 items-baseline gap-3 whitespace-nowrap">
-              <blockquote className="font-display text-xl italic">“{p.quote}”</blockquote>
-              <figcaption className="font-stamp text-sm tracking-wider text-accent uppercase">
+              <blockquote className="font-stamp text-3xl uppercase">“{p.quote}”</blockquote>
+              <figcaption className="bg-hi px-2 py-0.5 font-mono text-xs font-bold text-navy uppercase">
                 {p.outlet}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------- Evidence */
+
+const EXHIBITS = [
+  { src: "/photos/doors.jpg", tag: "Exhibit A", note: "Two rooms. One “conference”.", rot: -5, pos: "object-center" },
+  { src: "/photos/wine.jpg", tag: "Exhibit B", note: "Table for two. Booked twice. Same night.", rot: 3, pos: "object-center" },
+  { src: "/photos/rain.jpg", tag: "Exhibit C", note: "The view from “working late”.", rot: -2, pos: "object-center" },
+  { src: "/photos/motel.jpg", tag: "Exhibit D", note: "Vacancy: yes. Dignity: no.", rot: 6, pos: "object-bottom" },
+];
+
+export function Evidence() {
+  return (
+    <section className="relative overflow-hidden border-b-[3px] border-ink bg-paper py-24">
+      <div className="dots absolute inset-0 opacity-[0.07]" aria-hidden />
+      <div className="relative mx-auto max-w-7xl px-5">
+        <div className="reveal flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">Case file #0001 · entirely staged</p>
+            <h2 className="h2x mt-4">
+              The evidence <em className="!bg-alarm !text-white">so far.</em>
+            </h2>
+          </div>
+          <p className="nb max-w-xs rotate-2 bg-hi p-3 font-mono text-xs font-bold uppercase">
+            Stock photos. Nobody in them did anything wrong, which is more than we can say for
+            Jensen.
+          </p>
+        </div>
+        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {EXHIBITS.map((x, i) => (
+            <figure
+              key={x.tag}
+              className={`reveal polaroid relative ${i % 2 ? "lg:mt-12" : ""}`}
+              style={{ rotate: `${x.rot}deg` }}
+            >
+              <span className="sticky-tape" aria-hidden />
+              <img
+                src={x.src}
+                alt=""
+                loading="lazy"
+                className={`aspect-square w-full border-[3px] border-ink object-cover ${x.pos}`}
+              />
+              <figcaption className="px-1 py-4">
+                <span className="bg-ink px-2 py-0.5 font-mono text-[11px] font-bold text-hi uppercase">
+                  {x.tag}
+                </span>
+                <span className="mt-2 block text-lg leading-snug font-bold">{x.note}</span>
               </figcaption>
             </figure>
           ))}
@@ -63,45 +118,45 @@ const TIERS = [
 export function Pricing() {
   const [nope, setNope] = useState<string | null>(null);
   return (
-    <section className="bg-mist py-24">
+    <section className="relative overflow-hidden border-b-[3px] border-ink bg-peri py-24">
       <div className="mx-auto max-w-6xl px-5">
         <div className="reveal text-center">
-          <p className="text-xs font-semibold tracking-[0.3em] text-accent uppercase">Pricing</p>
-          <h2 className="mt-3 font-display text-4xl tracking-tight sm:text-6xl">
-            Simple, transparent, <em className="text-accent">regrettable.</em>
+          <p className="eyebrow">Pricing</p>
+          <h2 className="mt-3 h2x">
+            Simple, transparent, <em>regrettable.</em>
           </h2>
+          <Scene variant="ring" className="mx-auto mt-2 size-36" />
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {TIERS.map((t) => (
+            <Tilt key={t.name} className={t.featured ? "md:-mt-5 md:rotate-1" : ""}>
             <div
-              key={t.name}
-              className={`reveal relative flex flex-col rounded-xl border-2 p-7 ${
-                t.featured ? "border-accent bg-paper" : "border-navy/15 bg-paper"
-              }`}
+              className={`nb-lg relative flex h-full flex-col p-7 ${t.featured ? "bg-hi" : "bg-paper"}`}
             >
               {t.featured && (
-                <span className="absolute -top-3 right-6 rotate-3 bg-hi px-2 py-0.5 font-stamp text-sm tracking-wide text-navy uppercase">
+                <span className="absolute -top-4 right-5 rotate-6 border-[3px] border-ink bg-pink px-2 py-0.5 font-stamp text-base text-navy uppercase">
                   Most regretted
                 </span>
               )}
-              <p className="font-stamp text-2xl tracking-wide uppercase">{t.name}</p>
-              <p className="mt-4 font-display text-4xl text-accent">{t.price}</p>
-              <p className="text-sm text-navy/50 italic">{t.sub}</p>
-              <ul className="mt-6 flex-1 space-y-2.5 text-navy/80">
+              <p className="font-mono text-sm font-bold uppercase">{t.name}</p>
+              <p className="mt-3 font-stamp text-5xl leading-none uppercase">{t.price}</p>
+              <p className="mt-2 text-sm font-semibold">{t.sub}</p>
+              <ul className="mt-6 flex-1 space-y-2.5 text-navy/85">
                 {t.perks.map((p) => (
                   <li key={p} className="flex gap-2">
-                    <span className="text-accent">✓</span>
+                    <span className="font-bold">✗</span>
                     {p}
                   </li>
                 ))}
               </ul>
               <button
                 onClick={() => setNope(t.name)}
-                className="mt-7 rounded-full border-2 border-accent py-3 font-semibold transition hover:bg-accent hover:text-paper"
+                className="nb-btn mt-7 bg-ink py-3 text-xl text-paper hover:bg-alarm"
               >
                 {nope === t.name ? "Please reconsider your life." : "Get started"}
               </button>
             </div>
+            </Tilt>
           ))}
         </div>
       </div>
@@ -113,7 +168,7 @@ export function Pricing() {
 
 const FAQS = [
   ["Is this legal?", "Is anything? (Yes. It is a joke website about a cartoon man.)"],
-  ["Is Jensen a real person?", "No. Jensen is a drawing with a moustache and poor judgement."],
+  ["Is Jensen a real person?", "No. Jensen is a 3D model with a moustache and poor judgement."],
   ["Can I get a refund?", "You can't even get forgiveness."],
   ["Does the Hint Machine really message people?", "No. It messages a cartoon phone owned by a cartoon. We checked."],
   ["Will this fix my relationship?", "Our legal team has asked us to laugh for exactly four seconds and then say no."],
@@ -122,19 +177,29 @@ const FAQS = [
 
 export function FAQ() {
   return (
-    <section className="bg-sky py-24 text-navy">
-      <div className="mx-auto max-w-3xl px-5">
-        <h2 className="reveal text-center font-display text-4xl tracking-tight sm:text-6xl">
-          Frequently asked, <span className="hl">rarely answered</span>
-        </h2>
-        <div className="reveal mt-10 divide-y-2 divide-navy border-y-2 border-navy">
-          {FAQS.map(([q, a]) => (
-            <details key={q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-2xl">
+    <section className="border-b-[3px] border-ink bg-mist py-24 text-navy">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="reveal h2x">
+            Frequently asked, <span className="hl">rarely answered</span>
+          </h2>
+          <div className="reveal mt-8 flex items-end gap-2">
+            <Scene variant="plant" className="size-52 shrink-0" />
+            <p className="nb mb-8 rotate-2 bg-lime px-3 py-2 font-mono text-xs font-bold uppercase">
+              The houseplant. It has seen everything.
+            </p>
+          </div>
+        </div>
+        <div className="reveal space-y-4">
+          {FAQS.map(([q, a], i) => (
+            <details key={q} className={`group nb bg-paper open:bg-hi ${i % 2 ? "lg:ml-6" : ""}`}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-xl font-bold">
                 {q}
-                <span className="font-stamp text-3xl transition group-open:rotate-45">+</span>
+                <span className="grid size-9 shrink-0 place-items-center border-[3px] border-ink bg-pink font-mono text-2xl leading-none font-bold transition group-open:rotate-45">
+                  +
+                </span>
               </summary>
-              <p className="mt-3 text-lg text-navy/75">{a}</p>
+              <p className="border-t-[3px] border-ink p-5 text-lg">{a}</p>
             </details>
           ))}
         </div>
@@ -147,14 +212,15 @@ export function FAQ() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-paper/10 bg-navy px-5 py-10 text-center text-sm text-paper/55">
-      <p className="font-display text-2xl text-paper">
-        Jensen <span className="text-hi italic">Affairs</span>
-      </p>
-      <p className="mx-auto mt-3 max-w-xl">
+    <footer className="bg-hi px-5 py-12 text-center text-sm text-navy">
+      <p className="font-stamp text-[clamp(3rem,13vw,11rem)] leading-none uppercase">Jensen Affairs</p>
+      <p className="mx-auto mt-4 max-w-xl font-semibold">
         This is satire. Jensen is a fictional cartoon character and any resemblance to real
         persons, living or sweating, is coincidental. Nothing on this site sends messages or
         gives real advice. Please don&apos;t be him.
+      </p>
+      <p className="mt-4 font-mono text-[11px] uppercase">
+        Photos via Pexels: Steven Van Elk, AS Photography, Milada Vigerova, Julian Dahl
       </p>
     </footer>
   );
@@ -198,15 +264,15 @@ export function Toasts() {
   return (
     <div
       key={toast.id}
-      className="toast-in fixed right-4 bottom-4 z-40 flex max-w-xs items-start gap-3 rounded-lg border border-navy/15 bg-paper p-4 text-navy shadow-2xl"
+      className="toast-in nb fixed right-4 bottom-4 z-40 flex max-w-xs items-start gap-3 bg-paper p-4 text-navy"
       role="status"
     >
       <span className="mt-0.5 text-xl">📱</span>
       <div className="text-sm">
-        <p className="font-semibold">{toast.text}</p>
+        <p className="font-bold">{toast.text}</p>
         <button
           onClick={() => setMuted(true)}
-          className="mt-1 text-xs text-navy/50 underline underline-offset-2"
+          className="mt-1 text-xs text-navy/60 underline underline-offset-2"
         >
           Mute Jensen&apos;s phone
         </button>
