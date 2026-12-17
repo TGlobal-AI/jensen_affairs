@@ -32,18 +32,36 @@ const RULES = [
   },
 ];
 
+const DAY = [
+  { at: "06:00", what: "Gym. An actual gym. Save the alibi for later.", kind: "Work" },
+  { at: "09:00", what: "Stand-up meeting. Announce you are “swamped this week”.", kind: "Work" },
+  { at: "12:30", what: "“Client lunch.” The client has no company and great taste in dessert.", kind: "Affair" },
+  { at: "15:00", what: "Quarterly review. Nod. You have not slept since March.", kind: "Work" },
+  { at: "18:30", what: "“Working late.” Dinner, table for two, phone face down.", kind: "Affair" },
+  { at: "21:00", what: "Home. Look tired. This part requires no acting.", kind: "Love life" },
+  { at: "23:30", what: "Answer all three phones in the correct order.", kind: "Affair" },
+  { at: "02:00", what: "Lie awake rehearsing tomorrow. Repeat forever.", kind: "Work" },
+];
+
+const KIND: Record<string, string> = {
+  Work: "bg-azure text-paper",
+  Affair: "bg-alarm text-paper",
+  "Love life": "bg-hi text-navy",
+};
+
 export function Playbook() {
   return (
     <section id="be" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-24">
       <div className="mx-auto max-w-6xl px-5">
         <div className="reveal max-w-3xl">
-          <p className="tag-be">Be Jensen · Step 1 of 3 · The playbook</p>
+          <p className="tag-be">Be Jensen by TGlobal · Step 1 of 3 · The playbook</p>
           <h2 className="h2x mt-3">
             How to <em>manage it all.</em>
           </h2>
           <p className="lede mt-4">
-            Being Jensen is a management job: a full-time career, a love life, and the affairs in
-            between. Here are the six rules. None of them are good advice.
+            TGlobal presents the management course nobody asked for. Being Jensen means running
+            a full-time career, a love life, and the affairs in between. Here are the six rules.
+            None of them are good advice.
           </p>
         </div>
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -59,9 +77,39 @@ export function Playbook() {
             </li>
           ))}
         </ol>
-        <p className="reveal nb mt-8 inline-block bg-hi px-4 py-3 font-bold">
-          Management verdict: this is a second full-time job. Side B is cheaper.
-        </p>
+        <div className="reveal mt-16 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <h3 className="font-stamp text-4xl leading-none uppercase sm:text-5xl">
+              A normal day, fully managed
+            </h3>
+            <p className="lede mt-4">
+              Rules are theory. This is the schedule. Three kinds of entry, one very tired man.
+            </p>
+            <p className="mt-5 flex flex-wrap gap-2 font-mono text-xs font-bold uppercase">
+              {Object.keys(KIND).map((k) => (
+                <span key={k} className={`border-2 border-ink px-2 py-1 ${KIND[k]}`}>
+                  {k}
+                </span>
+              ))}
+            </p>
+            <p className="nb mt-8 inline-block bg-hi px-4 py-3 font-bold">
+              Management verdict: this is a second full-time job. Side B is cheaper.
+            </p>
+          </div>
+          <ol className="nb divide-y-[3px] divide-ink bg-paper">
+            {DAY.map((d) => (
+              <li key={d.at} className="flex items-center gap-4 px-4 py-3">
+                <span className="w-16 shrink-0 font-stamp text-2xl">{d.at}</span>
+                <span className="flex-1 font-semibold">{d.what}</span>
+                <span
+                  className={`hidden shrink-0 border-2 border-ink px-2 py-1 font-mono text-[11px] font-bold uppercase sm:block ${KIND[d.kind]}`}
+                >
+                  {d.kind}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -91,7 +139,7 @@ export function Dashboard() {
       <Scene variant="phone" className="absolute top-8 right-[6%] hidden size-64 lg:block" />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="reveal max-w-2xl">
-          <p className="tag-be">Be Jensen · Step 2 of 3 · Your dashboard</p>
+          <p className="tag-be">Be Jensen by TGlobal · Step 2 of 3 · Your dashboard</p>
           <h2 className="mt-3 h2x">
             Everything is <em>under control.</em>
           </h2>
@@ -195,7 +243,7 @@ export function Calculator() {
     <section className="border-b-[3px] border-ink bg-paper py-24 text-navy">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
         <div className="reveal">
-          <p className="tag-be">Be Jensen · Step 3 of 3 · Risk calculator</p>
+          <p className="tag-be">Be Jensen by TGlobal · Step 3 of 3 · Risk calculator</p>
           <h2 className="mt-3 h2x">
             The Affair Risk <span className="hl">Calculator</span>
           </h2>
@@ -290,8 +338,30 @@ const CARDS = [
   "This is your one free hint. Sort it out and come clean. Don't be Jensen.",
 ];
 
+const SIGNS = [
+  "Phone lives face down, on silent, in another room.",
+  "Goes to a “gym” with no bag and comes back hungry.",
+  "Works late. The office lights are off.",
+  "Laughs at a text, then says “it's nothing”.",
+  "New aftershave. Same old excuses.",
+  "Knows a hotel's WiFi password by heart.",
+];
+
+const SPOT = [
+  "Tick what you have seen.",
+  "Could be nothing. Keep watching.",
+  "Jensen-curious. One more and it counts.",
+  "That is a Jensen. Send card 1 or 2.",
+  "Confirmed Jensen. Card 3, today.",
+  "Advanced Jensen. Card 4, immediately.",
+  "Full Jensen. Send all four and stand back.",
+];
+
 export function HintCards() {
   const [copied, setCopied] = useState<number | null>(null);
+  const [seen, setSeen] = useState<number[]>([]);
+  const toggle = (i: number) =>
+    setSeen((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
 
   const copy = async (i: number) => {
     try {
@@ -311,16 +381,51 @@ export function HintCards() {
     <section id="dont" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-24">
       <div className="mx-auto max-w-6xl px-5">
         <div className="reveal max-w-3xl">
-          <p className="tag-dont">Don&apos;t be Jensen · Step 1 of 3 · Send a hint</p>
+          <p className="tag-dont">Don&apos;t be Jensen by JIJI BAI · Step 1 of 3 · Spot one, send a hint</p>
           <h2 className="h2x mt-3">
             We don&apos;t <em>support</em> Jensen.
           </h2>
           <p className="lede mt-4">
-            Know someone who is being a Jensen? Give them a nudge before it all comes out. Pick a
-            card, then send it yourself.
+            JIJI BAI is on the other side of this one. Know someone who is being a Jensen? Check
+            the signs, then give them a nudge before it all comes out.
           </p>
         </div>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+
+        <div className="reveal mt-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+          <div className="nb bg-paper p-6">
+            <h3 className="font-stamp text-3xl uppercase">First: is it a Jensen?</h3>
+            <ul className="mt-4 space-y-2">
+              {SIGNS.map((s, i) => (
+                <li key={s}>
+                  <label className="flex cursor-pointer items-center gap-3 text-lg font-semibold">
+                    <input
+                      type="checkbox"
+                      checked={seen.includes(i)}
+                      onChange={() => toggle(i)}
+                      className="size-6 shrink-0 accent-[var(--alarm)]"
+                    />
+                    {s}
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            className={`nb flex flex-col justify-center p-6 text-center ${
+              seen.length >= 3 ? "bg-alarm text-paper" : "bg-hi"
+            }`}
+            aria-live="polite"
+          >
+            <p className="font-mono text-xs font-bold uppercase">Signs spotted</p>
+            <p className="font-stamp text-8xl leading-none">{seen.length}/6</p>
+            <p className="mt-2 text-xl font-bold">{SPOT[seen.length]}</p>
+          </div>
+        </div>
+
+        <h3 className="reveal mt-14 font-stamp text-3xl uppercase">
+          Then: pick a card and send it yourself
+        </h3>
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2">
           {CARDS.map((c, i) => (
             <li key={c} className="reveal nb flex flex-col bg-paper p-6">
               <p className="font-mono text-xs font-bold uppercase">Hint card {i + 1}</p>
@@ -365,7 +470,7 @@ export function HintMachine() {
       <img src="/photos/rain.jpg" alt="" className="absolute inset-0 size-full object-cover opacity-30" loading="lazy" />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="reveal max-w-2xl">
-          <p className="tag-dont">Don&apos;t be Jensen · Step 2 of 3 · Practice round</p>
+          <p className="tag-dont">Don&apos;t be Jensen by JIJI BAI · Step 2 of 3 · Practice round</p>
           <h2 className="mt-3 h2x">
             Someone has to <em className="!bg-alarm !text-white">tell him.</em>
           </h2>
@@ -496,7 +601,7 @@ export function Quiz() {
   return (
     <section className="border-b-[3px] border-ink bg-mist py-24 text-navy">
       <div className="mx-auto max-w-3xl px-5 text-center">
-        <p className="reveal tag-dont">Don&apos;t be Jensen · Step 3 of 3 · The quiz</p>
+        <p className="reveal tag-dont">Don&apos;t be Jensen by JIJI BAI · Step 3 of 3 · The quiz</p>
         <h2 className="reveal mt-3 h2x">
           How suspicious <em>are</em> you?
         </h2>

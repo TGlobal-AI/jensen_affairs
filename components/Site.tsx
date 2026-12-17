@@ -148,8 +148,8 @@ export default function Site() {
         <div className="marquee flex w-max font-mono text-xs font-bold tracking-widest uppercase">
           {Array.from({ length: 8 }, (_, i) => (
             <span key={i} className="pr-10">
-              ★ Parody ★ No affairs were managed in the making of this website ★ Jensen is not real ★
-              The houseplant is
+              ★ A TGlobal × JIJI BAI collaboration ★ Parody ★ No affairs were managed in the making
+              of this website ★ Jensen is not real ★ The houseplant is
             </span>
           ))}
         </div>
@@ -196,7 +196,7 @@ export default function Site() {
         <div className="dots absolute inset-0 opacity-[0.08]" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-12 lg:grid-cols-[1.08fr_0.92fr] lg:py-16">
           <div>
-            <p className="hero-in eyebrow">A parody in two halves</p>
+            <p className="hero-in eyebrow">TGlobal × JIJI BAI · a parody collaboration</p>
             <h1 className="mt-6 font-stamp text-[clamp(3.2rem,8.4vw,7.4rem)] leading-[0.9] uppercase">
               {"Your love life is".split(" ").map((w, i) => (
                 <span key={i} className="hero-word inline-block pr-[0.22em]">
@@ -327,7 +327,9 @@ function ChoiceCard({
               : "bg-paper hover:bg-alarm hover:text-paper"
         }`}
       >
-        <span className="font-mono text-xs font-bold uppercase">{be ? "Side A" : "Side B"}</span>
+        <span className="font-mono text-xs font-bold uppercase">
+          {be ? "Side A · by TGlobal" : "Side B · by JIJI BAI"}
+        </span>
         <span className="mt-1 block font-stamp text-4xl leading-none uppercase">
           {be ? "Be Jensen" : "Don't be Jensen"}
         </span>

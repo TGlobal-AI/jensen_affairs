@@ -43,23 +43,32 @@ export function HowItWorks() {
   return (
     <section id="how" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-20">
       <div className="mx-auto max-w-6xl px-5">
-        <p className="reveal eyebrow">How it works</p>
+        <div className="reveal nb flex flex-wrap items-center justify-center gap-x-6 gap-y-2 bg-ink px-6 py-5 text-paper">
+          <span className="font-stamp text-4xl text-[#8ea0ff] uppercase sm:text-6xl">TGlobal</span>
+          <span className="font-stamp text-4xl text-hi sm:text-6xl">×</span>
+          <span className="font-stamp text-4xl text-[#ff8a80] uppercase sm:text-6xl">JIJI BAI</span>
+          <span className="w-full text-center font-mono text-xs font-bold tracking-widest uppercase">
+            A collaboration nobody approved
+          </span>
+        </div>
+        <p className="reveal eyebrow mt-12">How it works</p>
         <h2 className="reveal h2x mt-4">
           One Jensen. <em>Two sides.</em>
         </h2>
         <p className="reveal lede mt-4">
           Jensen is a made-up man who runs a big job and far too many relationships. This site
-          is a joke with two halves. Pick the one you came for.
+          is a joke with two halves: TGlobal takes his side, JIJI BAI takes the other. Pick the
+          one you came for.
         </p>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <a href="#be" className="reveal nb-press block bg-paper p-7">
-            <span className="tag-be">Side A · Be Jensen</span>
+            <span className="tag-be">Side A · Be Jensen · by TGlobal</span>
             <span className="mt-4 block font-stamp text-4xl uppercase">Learn to manage it all</span>
             <span className="mt-2 block text-lg">
               How to become Jensen: juggling work, a love life and your affairs.
             </span>
             <ul className="mt-4 space-y-1 text-lg font-bold">
-              <li>1. The playbook: six rules of management</li>
+              <li>1. The playbook: six rules and a full day&apos;s schedule</li>
               <li>2. Your dashboard: alibis, clashes, no sleep</li>
               <li>3. The risk calculator: how close to caught</li>
             </ul>
@@ -68,13 +77,13 @@ export function HowItWorks() {
             </span>
           </a>
           <a href="#dont" className="reveal nb-press block bg-paper p-7">
-            <span className="tag-dont">Side B · Don&apos;t be Jensen</span>
+            <span className="tag-dont">Side B · Don&apos;t be Jensen · by JIJI BAI</span>
             <span className="mt-4 block font-stamp text-4xl uppercase">Stop the next Jensen</span>
             <span className="mt-2 block text-lg">
               We don&apos;t support Jensen. Know one? Hint that it is about to come out.
             </span>
             <ul className="mt-4 space-y-1 text-lg font-bold">
-              <li>1. Hint cards: pick one and send it yourself</li>
+              <li>1. Spot a Jensen, then send a hint card yourself</li>
               <li>2. Practice round: try it on cartoon Jensen</li>
               <li>3. The quiz: check you are not him</li>
             </ul>
@@ -271,6 +280,13 @@ export function Footer() {
   return (
     <footer className="bg-hi px-5 py-12 text-center text-sm text-navy">
       <p className="font-stamp text-[clamp(3rem,13vw,11rem)] leading-none uppercase">Jensen Affairs</p>
+      <p className="mt-2 font-stamp text-2xl uppercase">
+        A{" "}
+        <a href="https://tglobal.in" target="_blank" rel="noreferrer" className="underline underline-offset-4">
+          TGlobal
+        </a>{" "}
+        × JIJI BAI collaboration
+      </p>
       <p className="mx-auto mt-4 max-w-xl font-semibold">
         This is satire. Jensen is a fictional cartoon character and any resemblance to real
         persons, living or sweating, is coincidental. This site sends no messages and
