@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Scene from "./Scene";
 import { Calculator, Dashboard, HintCards, HintMachine, Playbook, Quiz } from "./Toys";
-import { Evidence, FAQ, Footer, HowItWorks, Press, Pricing, Toasts } from "./Extras";
+import { Evidence, FAQ, Footer, HowItWorks, Partner, Press, Pricing, Toasts } from "./Extras";
 
 export type Mode = "neutral" | "be" | "dont";
 
@@ -248,11 +248,13 @@ export default function Site() {
       <Playbook />
       <Dashboard />
       <Calculator />
+      <Partner side="be" />
 
       <div className="tape h-6 border-b-[3px] border-ink" />
       <HintCards />
       <HintMachine />
       <Quiz />
+      <Partner side="dont" />
 
       <Evidence />
       <Pricing />

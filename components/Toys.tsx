@@ -59,9 +59,10 @@ export function Playbook() {
             How to <em>manage it all.</em>
           </h2>
           <p className="lede mt-4">
-            TGlobal presents the management course nobody asked for. Being Jensen means running
-            a full-time career, a love life, and the affairs in between. Here are the six rules.
-            None of them are good advice.
+            TGlobal builds software without the friction. This is the opposite: a management
+            system made entirely of friction. Being Jensen means running a full-time career, a
+            love life, and the affairs in between. Here are the six rules. None of them are good
+            advice.
           </p>
         </div>
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -386,8 +387,9 @@ export function HintCards() {
             We don&apos;t <em>support</em> Jensen.
           </h2>
           <p className="lede mt-4">
-            JIJI BAI is on the other side of this one. Know someone who is being a Jensen? Check
-            the signs, then give them a nudge before it all comes out.
+            JIJI BAI makes cotton and linen kurtis for women with better things to do than wait
+            up for him. So they took this side. Know someone who is being a Jensen? Check the
+            signs, then give them a nudge before it all comes out.
           </p>
         </div>
 

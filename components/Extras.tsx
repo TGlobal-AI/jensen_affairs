@@ -72,7 +72,11 @@ export function HowItWorks() {
               <li>2. Your dashboard: alibis, clashes, no sleep</li>
               <li>3. The risk calculator: how close to caught</li>
             </ul>
-            <span className="mt-5 block font-bold text-azure underline underline-offset-4">
+            <span className="mt-4 block border-t-[3px] border-ink pt-3 text-base">
+              <b>TGlobal</b> is an AI-native software company. They build things properly. This
+              is not one of those things.
+            </span>
+            <span className="mt-4 block font-bold text-azure underline underline-offset-4">
               Go to Be Jensen ↓
             </span>
           </a>
@@ -87,7 +91,11 @@ export function HowItWorks() {
               <li>2. Practice round: try it on cartoon Jensen</li>
               <li>3. The quiz: check you are not him</li>
             </ul>
-            <span className="mt-5 block font-bold text-alarm underline underline-offset-4">
+            <span className="mt-4 block border-t-[3px] border-ink pt-3 text-base">
+              <b>JIJI BAI</b> makes printed cotton and linen kurti sets, co-ord sets and short
+              kurtis. They have a 5-day exchange. Not on Jensens.
+            </span>
+            <span className="mt-4 block font-bold text-alarm underline underline-offset-4">
               Go to Don&apos;t be Jensen ↓
             </span>
           </a>
@@ -95,6 +103,39 @@ export function HowItWorks() {
         <p className="reveal mt-6 font-mono text-sm">
           The site itself never sends a message to anyone. Hint cards go out only if you send them.
         </p>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ Partner banner */
+
+export function Partner({ side }: { side: "be" | "dont" }) {
+  const be = side === "be";
+  return (
+    <section className={`border-b-[3px] border-ink px-5 py-10 text-paper ${be ? "bg-azure" : "bg-alarm"}`}>
+      <div className="reveal mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-bold tracking-widest uppercase">
+            {be ? "Side A was brought to you by" : "Side B was brought to you by"}
+          </p>
+          <p className="mt-1 font-stamp text-5xl leading-none uppercase sm:text-6xl">
+            {be ? "TGlobal" : "JIJI BAI"}
+          </p>
+          <p className="mt-3 text-lg font-semibold">
+            {be
+              ? "Software, without the friction. If you want something managed properly, ask them about software, not this."
+              : "Printed cotton and linen kurti sets, co-ord sets and short kurtis. Dress well for the day you stop putting up with a Jensen."}
+          </p>
+        </div>
+        <a
+          href={be ? "https://tglobal.in" : "https://jijibai.com"}
+          target="_blank"
+          rel="noreferrer"
+          className="nb-btn bg-paper px-7 py-4 text-2xl text-navy"
+        >
+          {be ? "Visit tglobal.in" : "Visit jijibai.com"}
+        </a>
       </div>
     </section>
   );
@@ -285,7 +326,11 @@ export function Footer() {
         <a href="https://tglobal.in" target="_blank" rel="noreferrer" className="underline underline-offset-4">
           TGlobal
         </a>{" "}
-        × JIJI BAI collaboration
+        ×{" "}
+        <a href="https://jijibai.com" target="_blank" rel="noreferrer" className="underline underline-offset-4">
+          JIJI BAI
+        </a>{" "}
+        collaboration
       </p>
       <p className="mx-auto mt-4 max-w-xl font-semibold">
         This is satire. Jensen is a fictional cartoon character and any resemblance to real
