@@ -7,6 +7,8 @@ import * as THREE from "three";
 
 export type Mood = "idle" | "smug" | "panic";
 export type Variant = "hero" | "mascot" | "phone" | "heart" | "ring" | "plant" | "cat";
+/** A kurti for the mascot: body, border trim and flower print colours. null = the leather jacket. */
+export type Outfit = { body: number; trim: number; flower: number } | null;
 
 type Pointer = { x: number; y: number };
 type Tick = (t: number, dt: number, p: Pointer) => void;
@@ -195,10 +197,54 @@ function makeMascot() {
   pocket.position.set(0.38, -0.05, 0.69);
   pocket.rotation.set(0, 0.5, -0.15);
   root.add(collar, hem, zip, pull, pocket);
+  const jacketOnly: THREE.Object3D[] = [zip, pull, pocket];
+
+  // kurti parts, hidden while he wears the jacket
+  const skirt = part(new THREE.CylinderGeometry(0.8, 0.98, 0.62, 32), SUIT, 0.04);
+  skirt.scale.z = 0.86;
+  skirt.position.y = -1.04;
+  skirt.visible = false;
+  root.add(skirt);
+  const tassels = [-1, 1].map((s) => {
+    const t = part(new THREE.SphereGeometry(0.06, 10, 8), TRIM, 0.15);
+    t.scale.y = 1.8;
+    t.position.set(0.1 * s, 0.38, 0.72);
+    t.visible = false;
+    root.add(t);
+    return t;
+  });
+  const flowerMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+  const flowerGeo = new THREE.CircleGeometry(0.075, 5);
+  const flowers: THREE.Mesh[] = [];
+  const addFlower = (pos: THREE.Vector3, normal: THREE.Vector3) => {
+    const f = new THREE.Mesh(flowerGeo, flowerMat);
+    f.position.copy(pos);
+    f.lookAt(pos.clone().add(normal));
+    f.visible = false;
+    root.add(f);
+    flowers.push(f);
+  };
+  // print on the torso front
+  for (const [lat, lon] of [
+    [0.25, -0.55], [0.3, 0.6], [-0.05, -0.85], [-0.1, 0.25], [-0.4, -0.3],
+    [-0.45, 0.7], [0.05, -0.2], [-0.25, 0.95], [-0.6, 0.15], [0.15, 1.0],
+  ]) {
+    const n = new THREE.Vector3(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
+    const pos = new THREE.Vector3(n.x * 0.91, n.y * 0.91 * 1.12 - 0.15, n.z * 0.91 * 0.86);
+    addFlower(pos, new THREE.Vector3(n.x, n.y * 0.6, n.z));
+  }
+  // print on the long hem
+  for (const [y, lon] of [[-0.9, -0.7], [-0.95, 0.4], [-1.15, -0.2], [-1.2, 0.85], [-1.1, -1.05], [-0.85, 1.15]]) {
+    const r = 0.8 + ((-0.73 - y) / 0.62) * 0.18 + 0.012;
+    const n = new THREE.Vector3(Math.sin(lon), 0, Math.cos(lon));
+    addFlower(new THREE.Vector3(n.x * r, y, n.z * r * 0.86), n);
+  }
 
   // legs
+  const legs: THREE.Mesh[] = [];
   [-1, 1].forEach((s) => {
     const leg = part(new THREE.CapsuleGeometry(0.2, 0.3, 6, 14), 0x2f4bff, 0.07);
+    legs.push(leg);
     leg.position.set(0.32 * s, -1.22, 0);
     const shoe = part(new THREE.SphereGeometry(0.25, 16, 12), 0x26262e, 0.07);
     shoe.scale.set(1, 0.6, 1.5);
@@ -257,6 +303,8 @@ function makeMascot() {
   head.add(mouth);
 
   // arms, each holding a phone
+  const sleeves: THREE.Mesh[] = [];
+  const cuffs: THREE.Mesh[] = [];
   const arms = [-1, 1].map((s) => {
     const pivot = new THREE.Group();
     pivot.position.set(0.8 * s, 0.38, 0);
@@ -265,6 +313,8 @@ function makeMascot() {
     const cuff = part(new THREE.CylinderGeometry(0.185, 0.185, 0.13, 16), TRIM, 0.07);
     cuff.position.y = -0.7;
     pivot.add(cuff);
+    sleeves.push(arm);
+    cuffs.push(cuff);
     const hand = part(new THREE.SphereGeometry(0.2, 16, 12), SKIN, 0.08);
     hand.position.y = -0.88;
     const phone = makePhone(s < 0 ? 0xff6bb5 : 0x6ee7ff);
@@ -292,6 +342,27 @@ function makeMascot() {
   shadow.position.y = -1.72;
   shadow.scale.set(1, 0.7, 1);
   root.add(shadow);
+
+  const tint = (m: THREE.Mesh, c: number) => (m.material as THREE.MeshToonMaterial).color.setHex(c);
+  let worn = "jacket";
+  const wear = (o: Outfit) => {
+    const key = o ? `${o.body}-${o.trim}-${o.flower}` : "jacket";
+    if (key === worn) return;
+    worn = key;
+    const k = o !== null;
+    const body = o ? o.body : SUIT;
+    const trim = o ? o.trim : TRIM;
+    [torso, skirt, ...sleeves].forEach((m) => tint(m, body));
+    [hem, ...cuffs, ...tassels].forEach((m) => tint(m, trim));
+    tint(collar, o ? o.trim : 0xfff1d0);
+    legs.forEach((m) => tint(m, k ? 0x26262e : 0x2f4bff));
+    flowerMat.color.setHex(o ? o.flower : 0xffffff);
+    jacketOnly.forEach((m) => (m.visible = !k));
+    [skirt, ...tassels, ...flowers].forEach((m) => (m.visible = k));
+    shirt.visible = !k;
+    hem.position.y = k ? -1.35 : -0.98;
+    hem.scale.set(k ? 1.53 : 1, k ? 1.32 : 0.86, 1);
+  };
 
   const s = { armL: -0.45, armR: 0.45, mouth: 0.25, eyes: 1, browY: 0, browTilt: 0, tilt: 0 };
 
@@ -353,16 +424,26 @@ function makeMascot() {
     });
   };
 
-  return { root, update };
+  return { root, update, wear };
 }
 
 /* ------------------------------------------------------------------ stage */
 
-function buildScene(variant: Variant, scene: THREE.Scene, getMood: () => Mood) {
+function buildScene(
+  variant: Variant,
+  scene: THREE.Scene,
+  getMood: () => Mood,
+  getOutfit: () => Outfit,
+) {
   if (variant === "hero" || variant === "mascot") {
     const m = makeMascot();
     scene.add(m.root);
-    const ticks: Tick[] = [(t, _dt, p) => m.update(t, p, getMood())];
+    const ticks: Tick[] = [
+      (t, _dt, p) => {
+        m.wear(getOutfit());
+        m.update(t, p, getMood());
+      },
+    ];
 
     if (variant === "hero") {
       const plant = makePlant();
@@ -440,7 +521,12 @@ function buildScene(variant: Variant, scene: THREE.Scene, getMood: () => Mood) {
 }
 
 /** Mounts a scene into `host`. Returns a dispose function. */
-export function mount(host: HTMLElement, variant: Variant, getMood: () => Mood) {
+export function mount(
+  host: HTMLElement,
+  variant: Variant,
+  getMood: () => Mood,
+  getOutfit: () => Outfit = () => null,
+) {
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -459,7 +545,7 @@ export function mount(host: HTMLElement, variant: Variant, getMood: () => Mood) 
   scene.add(sun);
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
-  const built = buildScene(variant, scene, getMood);
+  const built = buildScene(variant, scene, getMood, getOutfit);
 
   const resize = () => {
     const w = host.clientWidth || 1;

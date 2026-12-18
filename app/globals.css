@@ -2,13 +2,13 @@
 
 /* Neobrutalist palette: loud flats, black ink, hard shadows. */
 :root {
-  --ink: #111111;
-  --paper: #fffdf6;
-  --mist: #fff4dc;
-  --sky: #eef1ff;
-  --azure: #2f4bff;
-  --navy: #111111;
-  --alarm: #ff3b2f;
+  --ink: #0d0d0d;
+  --paper: #faf6e9;
+  --mist: #eae4d0;
+  --sky: #dfe0ff;
+  --azure: #002ce2;
+  --navy: #0d0d0d;
+  --alarm: #c81e1e;
   --hi: #ffe600;
   --pink: #ff6bb5;
   --lime: #b8ff3c;
@@ -341,6 +341,54 @@ input[type="range"] {
   }
 }
 
+/* Compact poster layout matching the supplied reference */
+@media (max-width: 1100px) {
+  #top > div.relative {
+    grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.92fr);
+    gap: 24px;
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+
+  #top h1 {
+    margin-top: 14px;
+    font-size: clamp(2.5rem, 6.5vw, 4.8rem);
+  }
+
+  #top .lede {
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  #top .mt-8 {
+    margin-top: 18px;
+  }
+
+  section[class*="py-24"] {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  section[class*="py-20"] {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .h2x {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+  }
+
+  .lede {
+    margin-top: 12px;
+  }
+
+  .reveal.nb,
+  .nb,
+  .nb-lg {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}
+
 /* Path colour coding: blue = Be Jensen, red = Don't be Jensen */
 @layer components {
   .tag-be,
@@ -366,4 +414,27 @@ input[type="range"] {
     line-height: 1.5;
     max-width: 38rem;
   }
+}
+
+/* Stitch redesign primitives */
+.brutal-shadow {
+  border: 2px solid #0d0d0d;
+  box-shadow: 6px 6px 0 #0d0d0d;
+}
+.brutal-shadow-sm {
+  border: 2px solid #0d0d0d;
+  box-shadow: 4px 4px 0 #0d0d0d;
+}
+.brutal-button {
+  border: 2px solid #0d0d0d;
+  box-shadow: 4px 4px 0 #0d0d0d;
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+}
+.brutal-button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #0d0d0d;
+}
+.brutal-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #0d0d0d;
 }

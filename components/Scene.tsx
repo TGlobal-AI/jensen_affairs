@@ -1,31 +1,37 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Mood, Variant } from "./three/kit";
+import type { Mood, Outfit, Variant } from "./three/kit";
 
 /** A live 3D scene. three.js is loaded lazily, after the page is interactive. */
 export default function Scene({
   variant,
   mood = "idle",
+  outfit = null,
   className = "",
 }: {
   variant: Variant;
   mood?: Mood;
+  outfit?: Outfit;
   className?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const moodRef = useRef<Mood>(mood);
+  const outfitRef = useRef<Outfit>(outfit);
 
   useEffect(() => {
     moodRef.current = mood;
   }, [mood]);
+  useEffect(() => {
+    outfitRef.current = outfit;
+  }, [outfit]);
 
   useEffect(() => {
     let dispose = () => {};
     let dead = false;
     import("./three/kit").then((kit) => {
       if (dead || !host.current) return;
-      dispose = kit.mount(host.current, variant, () => moodRef.current);
+      dispose = kit.mount(host.current, variant, () => moodRef.current, () => outfitRef.current);
     });
     return () => {
       dead = true;

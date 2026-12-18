@@ -218,7 +218,7 @@ export function Dashboard() {
 
 /* --------------------------------------------------------------- Calculator */
 
-export function Calculator() {
+export function RiskCalc() {
   const [phones, setPhones] = useState(2);
   const [late, setLate] = useState(4);
   const [lying, setLying] = useState(5);
@@ -247,26 +247,7 @@ export function Calculator() {
               : "The houseplant is drafting a statement.";
 
   return (
-    <section className="border-b-[3px] border-ink bg-paper py-24 text-navy">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
-        <div className="reveal">
-          <p className="tag-be">Be Jensen by TGlobal · Step 3 of 3 · Risk calculator</p>
-          <h2 className="mt-3 h2x">
-            The Affair Risk <span className="hl">Calculator</span>
-          </h2>
-          <p className="lede mt-4">
-            Move the sliders, press the button, find out how close you are to getting caught. Three inputs, one algorithm. Honest answers get an honest number, from a calm 4% all the
-            way up to 99%.
-          </p>
-          <div className="mt-6 flex items-center gap-2">
-            <Scene variant="cat" className="size-40 shrink-0" />
-            <p className="nb bg-paper px-3 py-2 font-mono text-sm font-bold">
-              The cat already ran the numbers.
-            </p>
-          </div>
-        </div>
-
-        <div key={rattle} className={`reveal nb-lg bg-paper p-7 text-navy ${rattle ? "rattle" : ""}`}>
+        <div key={rattle} className={`nb-lg bg-paper p-7 text-navy ${rattle ? "rattle" : ""}`}>
           <Slider label="Phones owned" value={phones} min={1} max={5} onChange={setPhones} />
           <Slider
             label="Times you said “working late” this week"
@@ -299,6 +280,33 @@ export function Calculator() {
               </>
             )}
           </div>
+        </div>
+  );
+}
+
+export function Calculator() {
+  return (
+    <section className="border-b-[3px] border-ink bg-paper py-24 text-navy">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
+        <div className="reveal">
+          <p className="tag-be">Be Jensen by TGlobal · Step 3 of 3 · Risk calculator</p>
+          <h2 className="mt-3 h2x">
+            The Affair Risk <span className="hl">Calculator</span>
+          </h2>
+          <p className="lede mt-4">
+            Move the sliders, press the button, find out how close you are to getting caught. Three inputs, one algorithm. Honest answers get an honest number, from a calm 4% all the
+            way up to 99%.
+          </p>
+          <div className="mt-6 flex items-center gap-2">
+            <Scene variant="cat" className="size-40 shrink-0" />
+            <p className="nb bg-paper px-3 py-2 font-mono text-sm font-bold">
+              The cat already ran the numbers.
+            </p>
+          </div>
+        </div>
+
+        <div className="reveal">
+          <RiskCalc />
         </div>
       </div>
     </section>
@@ -379,8 +387,7 @@ const SPOT = [
   "Full Jensen. Send a few and stand back.",
 ];
 
-export function HintCards() {
-  const [seen, setSeen] = useState<number[]>([]);
+export function HintSender() {
   const [picked, setPicked] = useState<number | null>(0);
   const [text, setText] = useState(CARDS[0] + SIGN_OFF);
   const [copied, setCopied] = useState(false);
@@ -389,8 +396,6 @@ export function HintCards() {
   const [sending, setSending] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const toggle = (i: number) =>
-    setSeen((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
   const pick = (i: number) => {
     setPicked(i);
     setText(CARDS[i] + SIGN_OFF);
@@ -435,55 +440,7 @@ export function HintCards() {
   };
 
   return (
-    <section id="dont" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-24">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="reveal max-w-3xl">
-          <p className="tag-dont">Don&apos;t be Jensen by JIJI BAI · Step 1 of 3 · Spot one, send a hint</p>
-          <h2 className="h2x mt-3">
-            We don&apos;t <em>support</em> Jensen.
-          </h2>
-          <p className="lede mt-4">
-            JIJI BAI makes cotton and linen kurtis for women with better things to do than wait
-            up for him. So they took this side. Know someone who is being a Jensen? Check the
-            signs, then give them a nudge before it all comes out.
-          </p>
-        </div>
-
-        <div className="reveal mt-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
-          <div className="nb bg-paper p-6">
-            <h3 className="font-stamp text-3xl uppercase">First: is it a Jensen?</h3>
-            <ul className="mt-4 space-y-2">
-              {SIGNS.map((s, i) => (
-                <li key={s}>
-                  <label className="flex cursor-pointer items-center gap-3 text-lg font-semibold">
-                    <input
-                      type="checkbox"
-                      checked={seen.includes(i)}
-                      onChange={() => toggle(i)}
-                      className="size-6 shrink-0 accent-[var(--alarm)]"
-                    />
-                    {s}
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div
-            className={`nb flex flex-col justify-center p-6 text-center ${
-              seen.length >= 3 ? "bg-alarm text-paper" : "bg-hi"
-            }`}
-            aria-live="polite"
-          >
-            <p className="font-mono text-xs font-bold uppercase">Signs spotted</p>
-            <p className="font-stamp text-8xl leading-none">{seen.length}/6</p>
-            <p className="mt-2 text-xl font-bold">{SPOT[seen.length]}</p>
-          </div>
-        </div>
-
-        <h3 className="reveal mt-14 font-stamp text-3xl uppercase">
-          Then: pick one of {CARDS.length} hints, or write your own
-        </h3>
-        <div className="reveal mt-5 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <ul className="grid gap-3 sm:grid-cols-2">
             {CARDS.map((c, i) => (
               <li key={c}>
@@ -579,6 +536,65 @@ export function HintCards() {
               the address. SMS opens your own messages app.
             </p>
           </div>
+        </div>
+  );
+}
+
+export function HintCards() {
+  const [seen, setSeen] = useState<number[]>([]);
+  const toggle = (i: number) =>
+    setSeen((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
+  return (
+    <section id="dont" className="scroll-mt-16 border-b-[3px] border-ink bg-paper py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="reveal max-w-3xl">
+          <p className="tag-dont">Don&apos;t be Jensen by JIJI BAI · Step 1 of 3 · Spot one, send a hint</p>
+          <h2 className="h2x mt-3">
+            We don&apos;t <em>support</em> Jensen.
+          </h2>
+          <p className="lede mt-4">
+            JIJI BAI makes cotton and linen kurtis for women with better things to do than wait
+            up for him. So they took this side. Know someone who is being a Jensen? Check the
+            signs, then give them a nudge before it all comes out.
+          </p>
+        </div>
+
+        <div className="reveal mt-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+          <div className="nb bg-paper p-6">
+            <h3 className="font-stamp text-3xl uppercase">First: is it a Jensen?</h3>
+            <ul className="mt-4 space-y-2">
+              {SIGNS.map((s, i) => (
+                <li key={s}>
+                  <label className="flex cursor-pointer items-center gap-3 text-lg font-semibold">
+                    <input
+                      type="checkbox"
+                      checked={seen.includes(i)}
+                      onChange={() => toggle(i)}
+                      className="size-6 shrink-0 accent-[var(--alarm)]"
+                    />
+                    {s}
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            className={`nb flex flex-col justify-center p-6 text-center ${
+              seen.length >= 3 ? "bg-alarm text-paper" : "bg-hi"
+            }`}
+            aria-live="polite"
+          >
+            <p className="font-mono text-xs font-bold uppercase">Signs spotted</p>
+            <p className="font-stamp text-8xl leading-none">{seen.length}/6</p>
+            <p className="mt-2 text-xl font-bold">{SPOT[seen.length]}</p>
+          </div>
+        </div>
+
+        <h3 className="reveal mt-14 font-stamp text-3xl uppercase">
+          Then: pick one of {CARDS.length} hints, or write your own
+        </h3>
+        <div className="reveal mt-5">
+          <HintSender />
         </div>
       </div>
     </section>

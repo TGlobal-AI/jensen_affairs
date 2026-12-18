@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Anton, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Anton, Lexend, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const display = Lexend({
   variable: "--font-grotesk",
   subsets: ["latin"],
 });
 
-const body = Space_Mono({
+const body = Spline_Sans_Mono({
   variable: "--font-spacemono",
   subsets: ["latin"],
   weight: ["400", "700"],
