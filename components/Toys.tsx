@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Scene, { Tilt } from "./Scene";
 
 /* ----------------------------------------------------------------- Playbook */
@@ -384,6 +384,10 @@ export function HintCards() {
   const [picked, setPicked] = useState<number | null>(0);
   const [text, setText] = useState(CARDS[0] + SIGN_OFF);
   const [copied, setCopied] = useState(false);
+  const [to, setTo] = useState("");
+  const [trap, setTrap] = useState("");
+  const [sending, setSending] = useState(false);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   const toggle = (i: number) =>
     setSeen((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
@@ -401,6 +405,32 @@ export function HintCards() {
       setTimeout(() => setCopied(false), 1800);
     } catch {
       /* clipboard blocked: the text is on screen to copy by hand */
+    }
+  };
+
+  const toOk = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(to.trim());
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!msg || !toOk || sending) return;
+    setSending(true);
+    setNote(null);
+    try {
+      const res = await fetch("/api/hint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ to: to.trim(), text: msg, website: trap }),
+      });
+      const out = await res.json().catch(() => null);
+      if (res.ok && out?.ok) {
+        setNote({ ok: true, text: "Sent. They will find it in their inbox." });
+        setTo("");
+      } else {
+        setNote({ ok: false, text: out?.message ?? "The email did not go out. Try again in a minute." });
+      }
+    } catch {
+      setNote({ ok: false, text: "The email did not go out. Check your connection and try again." });
+    } finally {
+      setSending(false);
     }
   };
 
@@ -492,13 +522,50 @@ export function HintCards() {
             <p className="text-right font-mono text-xs">
               {text.length}/{MAX}
             </p>
-            <div className={`mt-3 grid gap-3 ${msg ? "" : "pointer-events-none opacity-40"}`}>
-              <a
-                href={`mailto:?subject=${encodeURIComponent("A friendly hint")}&body=${body}`}
-                className="nb-btn bg-alarm px-5 py-3 text-center text-xl text-paper"
+            <form onSubmit={send} className="mt-3 grid gap-3">
+              <label htmlFor="hint-to" className="font-stamp text-xl uppercase">
+                Send it to
+              </label>
+              <input
+                id="hint-to"
+                type="email"
+                required
+                autoComplete="off"
+                placeholder="their@email.com"
+                value={to}
+                onChange={(e) => {
+                  setTo(e.target.value);
+                  setNote(null);
+                }}
+                className="-mt-2 w-full border-[3px] border-ink bg-mist p-3 text-lg font-semibold outline-none focus:bg-paper"
+              />
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={trap}
+                onChange={(e) => setTrap(e.target.value)}
+                className="hidden"
+              />
+              <button
+                type="submit"
+                disabled={!msg || !toOk || sending}
+                className="nb-btn bg-alarm px-5 py-3 text-center text-xl text-paper disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Send by email
-              </a>
+                {sending ? "Sending…" : "Send the email"}
+              </button>
+              {note && (
+                <p
+                  role="status"
+                  className={`border-[3px] border-ink p-3 font-bold ${note.ok ? "bg-hi" : "bg-alarm text-paper"}`}
+                >
+                  {note.text}
+                </p>
+              )}
+            </form>
+            <div className={`mt-3 grid gap-3 ${msg ? "" : "pointer-events-none opacity-40"}`}>
               <a href={`sms:?&body=${body}`} className="nb-btn bg-azure px-5 py-3 text-center text-xl text-paper">
                 Send by SMS
               </a>
@@ -507,8 +574,9 @@ export function HintCards() {
               </button>
             </div>
             <p className="mt-4 font-mono text-xs">
-              Email and SMS open your own app with the hint filled in. You choose who gets it and
-              you press send. This site sends nothing and stores nothing.
+              The email goes out from our address, not yours, and says it came through this
+              parody site. No links, three hints an hour, one a day per person. We do not keep
+              the address. SMS opens your own messages app.
             </p>
           </div>
         </div>
