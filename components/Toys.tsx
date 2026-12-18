@@ -226,7 +226,9 @@ export function Calculator() {
   const [rattle, setRattle] = useState(0);
 
   const run = () => {
-    const risk = Math.min(99, Math.round(72 + phones * 4 + late * 1.2 + (10 - lying) * 0.9));
+    // 4% for one phone, no late nights and a flawless liar; 99% at the other end.
+    const raw = 4 + (phones - 1) * 12 + late * 4.5 + (10 - lying) * 3.2;
+    const risk = Math.max(3, Math.min(99, Math.round(raw)));
     setResult(risk);
     setRattle((n) => n + 1);
   };
@@ -234,11 +236,15 @@ export function Calculator() {
   const verdict =
     result === null
       ? ""
-      : result < 85
-        ? "The cat already knows."
-        : result < 93
-          ? "Your mum has “a feeling”."
-          : "The houseplant is drafting a statement.";
+      : result < 20
+        ? "Practically a saint. Side B is that way."
+        : result < 45
+          ? "The cat has started watching you."
+          : result < 70
+            ? "Your mum has “a feeling”."
+            : result < 90
+              ? "The group chat knows."
+              : "The houseplant is drafting a statement.";
 
   return (
     <section className="border-b-[3px] border-ink bg-paper py-24 text-navy">
@@ -249,8 +255,8 @@ export function Calculator() {
             The Affair Risk <span className="hl">Calculator</span>
           </h2>
           <p className="lede mt-4">
-            Move the sliders, press the button, find out how close you are to getting caught. Three inputs. One algorithm. Zero good news. Our model has never once returned a
-            comforting number and we are very proud of it.
+            Move the sliders, press the button, find out how close you are to getting caught. Three inputs, one algorithm. Honest answers get an honest number, from a calm 4% all the
+            way up to 99%.
           </p>
           <div className="mt-6 flex items-center gap-2">
             <Scene variant="cat" className="size-40 shrink-0" />
@@ -333,11 +339,26 @@ function Slider({
 /* --------------------------------------------------------------- Hint cards */
 
 const CARDS = [
-  "Friendly heads-up: you are not as subtle as you think. Don't be Jensen.",
-  "People are starting to notice. Might be time to stop. Don't be Jensen.",
-  "Nobody goes to the gym at 11pm in a suit. Don't be Jensen.",
-  "This is your one free hint. Sort it out and come clean. Don't be Jensen.",
+  "Friendly heads-up: you are not as subtle as you think.",
+  "People are starting to notice. Might be time to stop.",
+  "Nobody goes to the gym at 11pm in a suit.",
+  "This is your one free hint. Sort it out and come clean.",
+  "Your “work trips” have a suspicious number of sunsets.",
+  "Two phones is a lot of phone for one honest person.",
+  "You said “working late”. The office said “who?”",
+  "The truth has a way of turning up uninvited. Get ahead of it.",
+  "Everyone can see it. Everyone. Even the houseplant.",
+  "That is the third “cousin” this month. How big is your family?",
+  "Secrets are terrible at staying put.",
+  "If you have to delete it, you already know.",
+  "Someone who cares about you is tired of pretending not to see.",
+  "Honesty is cheaper than whatever this is costing you.",
+  "They deserve the truth. So do you.",
+  "Last nudge: fix it yourself before it fixes itself.",
 ];
+
+const SIGN_OFF = " Don't be Jensen.";
+const MAX = 300;
 
 const SIGNS = [
   "Phone lives face down, on silent, in another room.",
@@ -352,30 +373,35 @@ const SPOT = [
   "Tick what you have seen.",
   "Could be nothing. Keep watching.",
   "Jensen-curious. One more and it counts.",
-  "That is a Jensen. Send card 1 or 2.",
-  "Confirmed Jensen. Card 3, today.",
-  "Advanced Jensen. Card 4, immediately.",
-  "Full Jensen. Send all four and stand back.",
+  "That is a Jensen. Time to send a hint.",
+  "Confirmed Jensen. Send one today.",
+  "Advanced Jensen. Send one immediately.",
+  "Full Jensen. Send a few and stand back.",
 ];
 
 export function HintCards() {
-  const [copied, setCopied] = useState<number | null>(null);
   const [seen, setSeen] = useState<number[]>([]);
+  const [picked, setPicked] = useState<number | null>(0);
+  const [text, setText] = useState(CARDS[0] + SIGN_OFF);
+  const [copied, setCopied] = useState(false);
+
   const toggle = (i: number) =>
     setSeen((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
+  const pick = (i: number) => {
+    setPicked(i);
+    setText(CARDS[i] + SIGN_OFF);
+  };
 
-  const copy = async (i: number) => {
+  const msg = text.trim();
+  const body = encodeURIComponent(msg);
+  const copy = async () => {
     try {
-      await navigator.clipboard.writeText(CARDS[i]);
-      setCopied(i);
-      setTimeout(() => setCopied(null), 1800);
+      await navigator.clipboard.writeText(msg);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
     } catch {
       /* clipboard blocked: the text is on screen to copy by hand */
     }
-  };
-  const share = (i: number) => {
-    if (navigator.share) navigator.share({ text: CARDS[i] }).catch(() => {});
-    else copy(i);
   };
 
   return (
@@ -425,28 +451,67 @@ export function HintCards() {
         </div>
 
         <h3 className="reveal mt-14 font-stamp text-3xl uppercase">
-          Then: pick a card and send it yourself
+          Then: pick one of {CARDS.length} hints, or write your own
         </h3>
-        <ul className="mt-5 grid gap-5 sm:grid-cols-2">
-          {CARDS.map((c, i) => (
-            <li key={c} className="reveal nb flex flex-col bg-paper p-6">
-              <p className="font-mono text-xs font-bold uppercase">Hint card {i + 1}</p>
-              <p className="mt-2 flex-1 text-2xl leading-snug font-bold">{c}</p>
-              <div className="mt-5 flex gap-3">
-                <button onClick={() => copy(i)} className="nb-btn bg-hi px-5 py-2 text-lg">
-                  {copied === i ? "Copied" : "Copy"}
+        <div className="reveal mt-5 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {CARDS.map((c, i) => (
+              <li key={c}>
+                <button
+                  onClick={() => pick(i)}
+                  aria-pressed={picked === i}
+                  className={`nb-press flex h-full w-full items-start gap-3 p-4 text-left font-bold ${
+                    picked === i ? "bg-hi" : "bg-paper"
+                  }`}
+                >
+                  <span className="font-stamp text-2xl leading-none text-alarm">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="leading-snug">{c}</span>
                 </button>
-                <button onClick={() => share(i)} className="nb-btn bg-alarm px-5 py-2 text-lg text-paper">
-                  Share
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="reveal mt-6 max-w-2xl font-mono text-sm">
-          You send it, from your own phone, under your own name. This site sends nothing, stores
-          nothing and names nobody.
-        </p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="nb-lg self-start bg-paper p-6 lg:sticky lg:top-24">
+            <label htmlFor="hint-text" className="font-stamp text-2xl uppercase">
+              Your hint
+            </label>
+            <p className="mt-1 text-sm">Edit it, or delete it and write your own.</p>
+            <textarea
+              id="hint-text"
+              value={text}
+              maxLength={MAX}
+              rows={5}
+              onChange={(e) => {
+                setText(e.target.value);
+                setPicked(null);
+              }}
+              className="mt-3 w-full resize-none border-[3px] border-ink bg-mist p-3 text-lg font-semibold outline-none focus:bg-paper"
+            />
+            <p className="text-right font-mono text-xs">
+              {text.length}/{MAX}
+            </p>
+            <div className={`mt-3 grid gap-3 ${msg ? "" : "pointer-events-none opacity-40"}`}>
+              <a
+                href={`mailto:?subject=${encodeURIComponent("A friendly hint")}&body=${body}`}
+                className="nb-btn bg-alarm px-5 py-3 text-center text-xl text-paper"
+              >
+                Send by email
+              </a>
+              <a href={`sms:?&body=${body}`} className="nb-btn bg-azure px-5 py-3 text-center text-xl text-paper">
+                Send by SMS
+              </a>
+              <button onClick={copy} className="nb-btn bg-hi px-5 py-3 text-xl">
+                {copied ? "Copied" : "Copy text"}
+              </button>
+            </div>
+            <p className="mt-4 font-mono text-xs">
+              Email and SMS open your own app with the hint filled in. You choose who gets it and
+              you press send. This site sends nothing and stores nothing.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

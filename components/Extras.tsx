@@ -87,7 +87,7 @@ export function HowItWorks() {
               We don&apos;t support Jensen. Know one? Hint that it is about to come out.
             </span>
             <ul className="mt-4 space-y-1 text-lg font-bold">
-              <li>1. Spot a Jensen, then send a hint card yourself</li>
+              <li>1. Spot a Jensen, then send a hint by email or SMS</li>
               <li>2. Practice round: try it on cartoon Jensen</li>
               <li>3. The quiz: check you are not him</li>
             </ul>
@@ -277,7 +277,7 @@ const FAQS = [
   ["Is this legal?", "Is anything? (Yes. It is a joke website about a cartoon man.)"],
   ["Is Jensen a real person?", "No. Jensen is a made-up character and is not based on anyone. He is a 3D model with a moustache and poor judgement."],
   ["Can I get a refund?", "You can't even get forgiveness."],
-  ["Does the Hint Machine really message people?", "No. The practice round messages a cartoon phone. The hint cards are just text you copy or share yourself."],
+  ["Does the Hint Machine really message people?", "No. The practice round messages a cartoon phone. The hint cards open your own email or SMS app with the text filled in, and you press send."],
   ["Will this fix my relationship?", "Our legal team has asked us to laugh for exactly four seconds and then say no."],
   ["How do I cancel?", "Close the tab. Then call your mother. She worries."],
 ];

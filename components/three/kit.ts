@@ -161,7 +161,8 @@ function makeCat() {
 /* ----------------------------------------------------------------- mascot */
 
 function makeMascot() {
-  const SUIT = 0xffc21a;
+  const SUIT = 0x2c2c35; // black leather jacket
+  const TRIM = 0x121216;
   const SKIN = 0xffc7a1;
   const HAIR = 0x1a1a22;
 
@@ -176,18 +177,24 @@ function makeMascot() {
   const shirt = part(new THREE.SphereGeometry(0.42, 24, 16), 0xffffff, 0);
   shirt.scale.set(0.75, 1.15, 0.42);
   shirt.position.set(0, 0.3, 0.6);
-  const tie = part(new THREE.ConeGeometry(0.13, 0.55, 4), 0xff2e63, 0.1);
-  tie.rotation.x = Math.PI;
-  tie.scale.z = 0.4;
-  tie.position.set(0, 0.1, 0.8);
-  const knot = part(new THREE.BoxGeometry(0.14, 0.12, 0.08), 0xff2e63, 0.1);
-  knot.position.set(0, 0.42, 0.76);
-  root.add(shirt, tie, knot);
-  [-0.3, -0.55].forEach((y) => {
-    const b = flat(new THREE.SphereGeometry(0.05, 10, 8), INK);
-    b.position.set(0, y, y < -0.4 ? 0.74 : 0.78);
-    root.add(b);
-  });
+  root.add(shirt);
+
+  // jacket details: fleece collar, zip, hem and chest pocket
+  const collar = part(new THREE.TorusGeometry(0.43, 0.15, 12, 28), 0xfff1d0, 0.06);
+  collar.rotation.x = Math.PI / 2;
+  collar.position.y = 0.76;
+  const hem = part(new THREE.TorusGeometry(0.64, 0.09, 10, 32), TRIM, 0.05);
+  hem.scale.set(1, 0.86, 1);
+  hem.rotation.x = Math.PI / 2;
+  hem.position.y = -0.98;
+  const zip = flat(new THREE.BoxGeometry(0.05, 0.62, 0.04), 0xdadada);
+  zip.position.set(0, -0.3, 0.765);
+  const pull = flat(new THREE.BoxGeometry(0.1, 0.12, 0.05), 0xdadada);
+  pull.position.set(0, 0.0, 0.79);
+  const pocket = flat(new THREE.BoxGeometry(0.24, 0.035, 0.03), TRIM);
+  pocket.position.set(0.38, -0.05, 0.69);
+  pocket.rotation.set(0, 0.5, -0.15);
+  root.add(collar, hem, zip, pull, pocket);
 
   // legs
   [-1, 1].forEach((s) => {
@@ -255,6 +262,9 @@ function makeMascot() {
     pivot.position.set(0.8 * s, 0.38, 0);
     const arm = part(new THREE.CapsuleGeometry(0.17, 0.55, 6, 14), SUIT, 0.07);
     arm.position.y = -0.42;
+    const cuff = part(new THREE.CylinderGeometry(0.185, 0.185, 0.13, 16), TRIM, 0.07);
+    cuff.position.y = -0.7;
+    pivot.add(cuff);
     const hand = part(new THREE.SphereGeometry(0.2, 16, 12), SKIN, 0.08);
     hand.position.y = -0.88;
     const phone = makePhone(s < 0 ? 0xff6bb5 : 0x6ee7ff);
