@@ -55,6 +55,20 @@ export function TGlobalLogo({ className = "" }: { className?: string }) {
   );
 }
 
+// JIJI BAI's own wordmark (black on transparent). `light` turns it white for dark backgrounds.
+export function JijiBaiLogo({ className = "", light = false }: { className?: string; light?: boolean }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/brand/jijibai.png"
+      alt="JIJI BAI"
+      width={301}
+      height={52}
+      className={`inline-block h-[0.8em] w-auto ${light ? "invert" : ""} ${className}`}
+    />
+  );
+}
+
 /* ------------------------------------------------------------- How it works */
 
 export function HowItWorks() {
@@ -64,7 +78,7 @@ export function HowItWorks() {
         <div className="reveal nb flex flex-wrap items-center justify-center gap-x-6 gap-y-2 bg-ink px-6 py-5 text-paper">
           <TGlobalLogo className="text-4xl text-paper sm:text-6xl" />
           <span className="font-stamp text-4xl text-hi sm:text-6xl">×</span>
-          <span className="font-stamp text-4xl text-[#ff8a80] uppercase sm:text-6xl">JIJI BAI</span>
+          <JijiBaiLogo light className="text-4xl sm:text-6xl" />
           <span className="w-full text-center font-mono text-xs font-bold tracking-widest uppercase">
             A collaboration nobody approved
           </span>
@@ -142,7 +156,9 @@ export function Partner({ side }: { side: "be" | "dont" }) {
               <TGlobalLogo className="text-5xl sm:text-6xl" />
             </p>
           ) : (
-            <p className="mt-1 font-stamp text-5xl leading-none uppercase sm:text-6xl">JIJI BAI</p>
+            <p className="mt-3">
+              <JijiBaiLogo light className="text-5xl sm:text-6xl" />
+            </p>
           )}
           <p className="mt-3 text-lg font-semibold">
             {be
