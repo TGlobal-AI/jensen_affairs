@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Scene from "./Scene";
+import { MoreAspects, PricingStitch } from "./Addendum";
 import { HintSender, RiskCalc } from "./Toys";
 import { JijiBaiLogo, TGlobalLogo } from "./Extras";
 
@@ -36,7 +37,6 @@ export default function Site() {
   const [timeline, setTimeline] = useState(0);
   const [perspective, setPerspective] = useState<"pr" | "cat">("pr");
   const [outfit, setOutfit] = useState("kurti");
-  const [witness, setWitness] = useState("cat");
   const [practice, setPractice] = useState("Jensen's phone is quiet. Too quiet.");
 
   const selectSide = (next: Side) => {
@@ -273,21 +273,9 @@ export default function Site() {
           </div>
         </section>
 
-        <section className="border-b-2 border-[#0D0D0D] bg-[#EFE9D5] py-12 lg:py-16">
-          <div className="mx-auto max-w-[1200px] px-4 lg:px-6"><span className="font-mono text-xs font-bold uppercase text-[#C81E1E]">CLASSIFIED ADDENDUM · MORE EVIDENCE</span><h2 className="mt-1 font-stamp text-4xl uppercase">THE WITNESSES &amp; THE ESCAPE KIT.</h2><div className="mt-6 grid gap-5 md:grid-cols-3">
-            <div className="brutal-shadow flex flex-col justify-between bg-[#0D0D0D] p-5 text-white"><span className="font-mono text-xs font-bold text-[#FFE600]">BURNER PHONE #2</span><p className="mt-4 font-bold">“Why does your Uber pin say you’re sprinting in a floral Kurti?”</p><button onClick={() => setPractice("Sent: “Tunnel!” — She sees you across the street.")} className="brutal-button mt-5 bg-[#002CE2] px-3 py-2 font-mono text-xs font-bold uppercase text-white">Reply: “Tunnel!”</button></div>
-            <div className="brutal-shadow bg-white p-5"><span className="font-mono text-xs font-bold uppercase text-[#002CE2]">THE WITNESS STAND</span><div className="mt-4 grid grid-cols-2 gap-2"><button onClick={() => setWitness("cat")} className={`border-2 border-[#0D0D0D] py-2 font-mono text-xs font-bold uppercase ${witness === "cat" ? "bg-[#0D0D0D] text-white" : "bg-[#EFE9D5]"}`}>Black Cat</button><button onClick={() => setWitness("plant")} className={`border-2 border-[#0D0D0D] py-2 font-mono text-xs font-bold uppercase ${witness === "plant" ? "bg-[#0D0D0D] text-white" : "bg-[#EFE9D5]"}`}>Houseplant</button></div><p className="mt-4 border-2 border-[#0D0D0D] bg-[#EFE9D5] p-3 text-sm">{witness === "cat" ? "“He practiced his server-room voice for 18 minutes in a floral Kurti.”" : "“I saw the second phone. I am not legally obligated to protect him.”"}</p></div>
-            <div className="brutal-shadow bg-white p-5"><span className="font-mono text-xs font-bold uppercase text-[#C81E1E]">ESCAPE KIT · 25%</span><ul className="mt-4 space-y-2 text-sm"><li>✓ Spare cotton Kurti</li><li>□ Burner SIM</li><li>□ Pre-packed suitcase</li></ul><button onClick={() => setPractice("ALIBI TERMINATED")} className="brutal-button mt-5 w-full bg-[#C81E1E] px-3 py-2 font-mono text-xs font-bold uppercase text-white">Abort evening</button></div>
-          </div></div>
-        </section>
+        <MoreAspects />
 
-        <section id="pricing" className="py-12 lg:py-16">
-          <div className="mx-auto max-w-[1200px] px-4 lg:px-6"><span className="font-mono text-xs font-bold uppercase text-[#3D3B35]">PRICING · ALSO A JOKE</span><h2 className="mt-1 font-stamp text-4xl uppercase lg:text-5xl">SIMPLE &amp; REGRETTABLE.</h2><div className="mt-6 grid gap-5 md:grid-cols-3">{[
-            ["JENSEN BASIC","FREE","1 alibi, reused until it crumbles","bg-white"],
-            ["JENSEN PRO","YOUR DIGNITY","Unlimited working-late excuses","bg-[#FFE600]"],
-            ["JENSEN ENTERPRISE","CALL A LAWYER","Dedicated excuse manager","bg-white"],
-          ].map(([name,price,perk,bg]) => <article key={name} className={`brutal-shadow flex min-h-64 flex-col justify-between p-6 ${bg}`}><div><span className="font-mono text-xs font-bold uppercase">{name}</span><b className="mt-3 block font-stamp text-4xl uppercase">{price}</b><p className="mt-4 text-sm">✗ {perk}</p></div><button className="brutal-button mt-6 bg-[#0D0D0D] px-4 py-3 font-mono text-xs font-bold uppercase text-white">Get started</button></article>)}</div></div>
-        </section>
+        <PricingStitch onSide={selectSide} />
 
         <section className="border-y-2 border-[#0D0D0D] bg-white py-12 lg:py-16">
           <div className="mx-auto grid max-w-[1200px] gap-6 px-4 md:grid-cols-2 lg:px-6"><div><h2 className="font-stamp text-4xl uppercase">FREQUENTLY ASKED.</h2><p className="mt-3 text-[#3D3B35]">Rarely answered. Completely staged.</p></div><div className="brutal-shadow-sm space-y-2 bg-[#FAF6E9] p-4"><details open className="border-b-2 border-[#0D0D0D] pb-3"><summary className="cursor-pointer font-bold">What is this site?</summary><p className="mt-2 text-sm">Satire by TGlobal × JIJI BAI. Nobody here endorses being Jensen.</p></details><details className="py-2"><summary className="cursor-pointer font-bold">Does it message people?</summary><p className="mt-2 text-sm">Only when you press send. The email goes out from our address and says it came from this parody site: no links, one a day per person, and we do not keep the address. SMS opens your own messages app.</p></details></div></div>
