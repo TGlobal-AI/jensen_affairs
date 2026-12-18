@@ -1,5 +1,8 @@
 // Sends one hint email from the site's own address.
 // Needs RESEND_API_KEY and HINT_FROM (an address on a domain verified in Resend).
+// Optional: HINT_REPLY_TO, and SITE_URL for the links and logos in the email.
+
+import { buildHintEmail } from "@/lib/hintEmail";
 
 const MAX = 300;
 const HOUR = 60 * 60 * 1000;
@@ -16,10 +19,6 @@ let siteLog: number[] = [];
 
 function recent(log: number[] | undefined, windowMs: number, now: number) {
   return (log ?? []).filter((t) => now - t < windowMs);
-}
-
-function esc(s: string) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function fail(status: number, error: string, message: string) {
@@ -77,17 +76,9 @@ export async function POST(request: Request) {
     return fail(429, "daily_cap", "We have sent all of today's hints. Come back tomorrow.");
   }
 
-  const about =
-    "This was sent through Jensen Affairs, a parody website by TGlobal and JIJI BAI. " +
-    "A visitor chose this message and typed your address. The site does not know who they are, " +
-    "does not keep your address, and sends at most one of these a day to any address.";
-
-  const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#111">
-  <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 12px">A friendly hint</p>
-  <div style="border:3px solid #111;background:#ffe600;padding:20px;font-size:20px;font-weight:bold;line-height:1.4;white-space:pre-wrap">${esc(text)}</div>
-  <p style="font-size:13px;line-height:1.5;color:#444;margin:20px 0 0">${about}</p>
-  <p style="font-size:13px;margin:8px 0 0"><a href="https://jensen-affairs.onrender.com" style="color:#2f4bff">jensen-affairs.onrender.com</a></p>
-</div>`;
+  // Behind a proxy the request origin is internal, so the public address comes from SITE_URL.
+  const site = process.env.SITE_URL ?? "https://jensen-affairs.onrender.com";
+  const mail = buildHintEmail(text, site);
 
   let res: Response;
   try {
@@ -97,9 +88,9 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from,
         to: [to],
-        subject: "A friendly hint",
-        text: `${text}\n\n--\n${about}\nhttps://jensen-affairs.onrender.com`,
-        html,
+        subject: mail.subject,
+        text: mail.text,
+        html: mail.html,
         ...(process.env.HINT_REPLY_TO ? { reply_to: process.env.HINT_REPLY_TO } : {}),
       }),
     });
