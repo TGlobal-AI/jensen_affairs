@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Scene from "./Scene";
 import { HintSender, RiskCalc } from "./Toys";
 import { JijiBaiLogo, TGlobalLogo } from "./Extras";
-import { KurtiGallery } from "./Gallery";
 
 type Side = "a" | "b";
 type SubA = "playbook" | "dashboard" | "calculator";
@@ -30,7 +30,6 @@ const milestones = [
 
 export default function Site() {
   const [side, setSide] = useState<Side>("a");
-  const [hover, setHover] = useState<Side | null>(null);
   const [subA, setSubA] = useState<SubA>("playbook");
   const [subB, setSubB] = useState<SubB>("hints");
   const [quiz, setQuiz] = useState("");
@@ -68,7 +67,7 @@ export default function Site() {
           <nav className="hidden items-center gap-6 font-mono text-sm font-bold uppercase lg:flex">
             <a href="#workspace" className="hover:underline">Side A / B</a>
             <a href="#evidence" className="hover:underline">Case File</a>
-            <a href="#kurti" className="hover:underline">Kurti Gallery</a>
+            <Link href="/kurti-gallery" className="hover:underline">Kurti Gallery</Link>
             <a href="#timeline" className="hover:underline">Timeline</a>
             <a href="#pricing" className="hover:underline">Pricing</a>
           </nav>
@@ -99,20 +98,24 @@ export default function Site() {
                   <span>EXHIBIT 00 · LIVE FEED</span><span className="border-2 border-[#0D0D0D] bg-[#FFE600] px-2 py-1">100% FICTIONAL</span>
                 </div>
                 <div className="relative aspect-square w-full border-b-2 border-[#0D0D0D] bg-[#DFE0FF]">
-                  <Scene variant="hero" mood={hover === "b" ? "panic" : hover === "a" ? "smug" : "idle"} className="absolute inset-0" />
+                  <img
+                    src="/images/image_1.png"
+                    alt="Jensen juggling two phones at his desk with the cat and houseplant watching"
+                    className="absolute inset-0 size-full object-cover"
+                  />
                 </div>
                 <div className="flex items-center justify-between bg-[#0D0D0D] px-3 py-2 font-mono text-[10px] font-bold uppercase text-white sm:text-xs">
-                  <span>STATUS: JUGGLING TWO PHONES</span><span className="text-[#FFE600]">THE CAT KNOWS</span>
+                  <span className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-[#C81E1E]" aria-hidden="true" />STATUS: JUGGLING TWO PHONES</span><span className="text-[#FFE600]">THE CAT KNOWS</span>
                 </div>
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:row-start-2">
-                <button onClick={() => selectSide("a")} onMouseEnter={() => setHover("a")} onMouseLeave={() => setHover(null)} className="brutal-shadow-sm flex min-h-36 flex-col justify-between bg-white p-5 text-left">
-                  <div><span className="font-mono text-xs font-bold uppercase text-[#002CE2]">SIDE A · BY TGLOBAL</span><b className="mt-1 block font-stamp text-2xl uppercase">BE JENSEN</b><span className="mt-2 block text-sm text-[#3D3B35]">Sweat through three phones and forget your own birthday.</span></div>
+                <button onClick={() => selectSide("a")} className="brutal-shadow-sm flex min-h-36 flex-col justify-between bg-white p-5 text-left">
+                  <div><span className="font-mono text-xs font-bold uppercase text-[#002CE2]">SIDE A · BY TGLOBAL</span><b className="mt-1 block font-stamp text-2xl uppercase">BE JENSEN</b><span className="mt-2 block text-sm text-[#3D3B35]">Master the art of sweating through three phones and forgetting your own birthday.</span></div>
                   <span className="mt-3 font-mono text-xs font-bold uppercase text-[#002CE2]">Learn the playbook →</span>
                 </button>
-                <button onClick={() => selectSide("b")} onMouseEnter={() => setHover("b")} onMouseLeave={() => setHover(null)} className="brutal-shadow-sm flex min-h-36 flex-col justify-between bg-white p-5 text-left">
-                  <div><span className="font-mono text-xs font-bold uppercase text-[#C81E1E]">SIDE B · BY JIJI BAI</span><b className="mt-1 block font-stamp text-2xl uppercase">DON&apos;T BE JENSEN</b><span className="mt-2 block text-sm text-[#3D3B35]">Pick one of 16 hints or write your own, then send it by email or SMS.</span></div>
+                <button onClick={() => selectSide("b")} className="brutal-shadow-sm flex min-h-36 flex-col justify-between bg-white p-5 text-left">
+                  <div><span className="font-mono text-xs font-bold uppercase text-[#C81E1E]">SIDE B · BY JIJI BAI</span><b className="mt-1 block font-stamp text-2xl uppercase">DON&apos;T BE JENSEN</b><span className="mt-2 block text-sm text-[#3D3B35]">We don&apos;t support him. Copy a brutal hint card and ruin his evening first.</span></div>
                   <span className="mt-3 font-mono text-xs font-bold uppercase text-[#C81E1E]">Send a hint →</span>
                 </button>
             </div>
@@ -213,12 +216,42 @@ export default function Site() {
 
         <section id="evidence" className="border-y-2 border-[#0D0D0D] bg-[#EFE9D5] py-12 lg:py-16">
           <div className="mx-auto grid max-w-[1200px] gap-8 px-4 lg:grid-cols-12 lg:items-center lg:px-6">
-            <div className="lg:col-span-5"><div className="brutal-shadow overflow-hidden bg-white"><img src="/photos/wine.jpg" alt="A candlelit table for two" className="aspect-[4/3] w-full border-b-2 border-[#0D0D0D] object-cover" /><div className="flex justify-between p-4 font-mono text-xs font-bold uppercase"><span>EXHIBIT B · DOUBLE BOOKED</span><span className="text-[#C81E1E]">VERIFIED BY CAT</span></div></div></div>
-            <div className="lg:col-span-7"><span className="font-mono text-xs font-bold uppercase text-[#C81E1E]">CASE FILE #0001 · ENTIRELY STAGED</span><h2 className="mt-2 font-stamp text-5xl uppercase">THE EVIDENCE SO FAR.</h2><p className="mt-4 max-w-2xl text-lg text-[#3D3B35]">Every alibi leaves a paper trail. Here is what the houseplant photographed while Jensen pretended to be “in a tunnel.”</p></div>
+            <div className="lg:col-span-5">
+              <div className="brutal-shadow overflow-hidden bg-white">
+                <img
+                  src="/images/evidence-double-booked.png"
+                  alt="Jensen in a floral kurti sprinting between two dinner tables"
+                  className="aspect-[4/3] w-full border-b-2 border-[#0D0D0D] object-cover"
+                  loading="lazy"
+                />
+                <div className="flex justify-between gap-3 p-4 font-mono text-xs font-bold uppercase">
+                  <span>EXHIBIT B · DOUBLE BOOKED</span>
+                  <span className="text-[#C81E1E]">VERIFIED BY CAT</span>
+                </div>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <span className="font-mono text-xs font-bold uppercase text-[#C81E1E]">CASE FILE #0001 · ENTIRELY STAGED</span>
+              <h2 className="mt-2 font-stamp text-4xl uppercase sm:text-5xl">THE EVIDENCE SO FAR.</h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#3D3B35]">
+                Every alibi leaves a paper trail. Here is what the houseplant photographed last Tuesday while Jensen pretended to be “in a tunnel.”
+              </p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {[
+                  ["EXHIBIT A", "Two rooms. One “conference”.", "text-[#002CE2]"],
+                  ["EXHIBIT B", "Table for two. Booked twice. Same night.", "text-[#C81E1E]"],
+                  ["EXHIBIT C", "The view from “working late” (rooftop bar).", "text-[#002CE2]"],
+                  ["EXHIBIT D", "Vacancy: yes. Dignity: no.", "text-[#C81E1E]"],
+                ].map(([label, text, tone]) => (
+                  <article key={label} className="min-h-28 border-2 border-[#0D0D0D] bg-white p-4">
+                    <span className={`font-mono text-xs font-bold uppercase ${tone}`}>{label}</span>
+                    <p className="mt-2 font-bold">{text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
-
-        <KurtiGallery />
 
         <section id="timeline" className="border-b-2 border-[#0D0D0D] bg-[#EAE4D0] py-12 lg:py-16">
           <div className="mx-auto max-w-[1200px] px-4 lg:px-6">
@@ -258,6 +291,19 @@ export default function Site() {
 
         <section className="border-y-2 border-[#0D0D0D] bg-white py-12 lg:py-16">
           <div className="mx-auto grid max-w-[1200px] gap-6 px-4 md:grid-cols-2 lg:px-6"><div><h2 className="font-stamp text-4xl uppercase">FREQUENTLY ASKED.</h2><p className="mt-3 text-[#3D3B35]">Rarely answered. Completely staged.</p></div><div className="brutal-shadow-sm space-y-2 bg-[#FAF6E9] p-4"><details open className="border-b-2 border-[#0D0D0D] pb-3"><summary className="cursor-pointer font-bold">What is this site?</summary><p className="mt-2 text-sm">Satire by TGlobal × JIJI BAI. Nobody here endorses being Jensen.</p></details><details className="py-2"><summary className="cursor-pointer font-bold">Does it message people?</summary><p className="mt-2 text-sm">Only when you press send. The email goes out from our address and says it came from this parody site: no links, one a day per person, and we do not keep the address. SMS opens your own messages app.</p></details></div></div>
+        </section>
+
+        <section className="border-t-2 border-[#0D0D0D] bg-[#0D0D0D] py-10 text-[#FAF6E9] lg:py-12">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 md:flex-row md:items-center md:justify-between lg:px-6">
+            <div>
+              <h2 className="font-stamp text-[28px] leading-8 uppercase lg:text-5xl lg:leading-[52px]">So. Which one are you?</h2>
+              <p className="mt-1 text-[15px] text-[#FFE600]">There is a correct answer. It is the red one.</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-4">
+              <button onClick={() => selectSide("a")} className="brutal-button bg-[#002CE2] px-6 py-2 font-mono text-sm font-bold text-white uppercase">Be Jensen</button>
+              <button onClick={() => selectSide("b")} className="brutal-button bg-[#C81E1E] px-6 py-2 font-mono text-sm font-bold text-white uppercase">Don&apos;t be Jensen</button>
+            </div>
+          </div>
         </section>
       </main>
 

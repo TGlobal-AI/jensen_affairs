@@ -6,9 +6,9 @@ import type { Mood, Outfit } from "./three/kit";
 
 /* The Kurti Lookbook: four sightings of cartoon Jensen hiding in kurtis. */
 
-type Cat = "work" | "escape";
+export type Cat = "work" | "escape";
 
-const EXHIBITS: {
+export const EXHIBITS: {
   id: string;
   cat: Cat;
   where: string;
@@ -105,13 +105,13 @@ const EXHIBITS: {
   },
 ];
 
-const FILTERS: { key: "all" | Cat; label: string }[] = [
+export const FILTERS: { key: "all" | Cat; label: string }[] = [
   { key: "all", label: "All exhibits" },
   { key: "work", label: "Office & meetings" },
   { key: "escape", label: "Dinner & escape" },
 ];
 
-const CLAIMS = [
+export const CLAIMS = [
   {
     tag: "Fabric excuse",
     claim: "“It’s for the airflow.”",
