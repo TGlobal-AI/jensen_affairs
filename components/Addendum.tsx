@@ -8,9 +8,9 @@ const INK = "border-2 border-[#0D0D0D]";
 const LABEL = "font-mono text-xs font-bold tracking-wider uppercase";
 
 const REPLIES = [
-  { label: "Send: “GPS glitch! Tunnel!”", text: "“GPS glitch! I am definitely in a tunnel!”", tone: "bg-[#002CE2] text-white" },
+  { label: "Send: “Network issue, in the lift”", text: "“Network issue! I’m in the lift! Hello? Hello?”", tone: "bg-[#002CE2] text-white" },
   { label: "Send: “Kurti trunk show!”", text: "“It’s my aunt’s kurti trunk show! Zero signal!”", tone: "bg-[#FFE600] text-[#0D0D0D]" },
-  { label: "Send: “New phone who dis”", text: "“New phone who dis?” (Blocked immediately.)", tone: "bg-[#C81E1E] text-white" },
+  { label: "Send: “Will call later 🙏”", text: "“In a meeting. Will call later 🙏” (Sent at 11:40 PM.)", tone: "bg-[#C81E1E] text-white" },
 ];
 
 const TESTIMONY = {
@@ -24,22 +24,29 @@ const TESTIMONY = {
   plant: {
     role: "Witness #02 · Windowsill plant",
     lines: [
-      "“I have stood on this windowsill for three years. Nobody works late in cologne and tassel ties.”",
+      "“I have stood on this windowsill for three years. Nobody works late in a freshly ironed kurti and Davidoff.”",
       "“He watered me with sparkling water because he was too panicked to find the tap.”",
+    ],
+  },
+  watchman: {
+    role: "Witness #03 · Building watchman",
+    lines: [
+      "“Sir left at 6:05. Sir told madam he left at 10. I have the register.”",
+      "“Two Swiggy riders came at 8:30. Same order. One was sent back to HSR.”",
     ],
   },
 } as const;
 
 const KIT = [
   "Spare breathable cotton Kurti",
-  "Burner SIM taped under shoe",
-  "MP3 of “bad tunnel static”",
+  "Power bank (both phones die at 9 PM)",
+  "Pre-recorded “Hello? You’re breaking up” voice note",
   "Pre-packed suitcase by door",
 ];
 
 export function MoreAspects() {
   const [reply, setReply] = useState<string | null>(null);
-  const [who, setWho] = useState<"cat" | "plant">("cat");
+  const [who, setWho] = useState<keyof typeof TESTIMONY>("cat");
   const [line, setLine] = useState(0);
   const [packed, setPacked] = useState([true, false, false, false]);
   const [aborted, setAborted] = useState(false);
@@ -71,7 +78,7 @@ export function MoreAspects() {
               <div className="border-2 border-[#FAF6E9] bg-[#22211E] p-2">
                 <span className={`${LABEL} text-[#FFE600]`}>Date B · 8:42 PM</span>
                 <p className="mt-1 text-[13px] leading-[18px] font-bold">
-                  “Why does your Uber pin say you&apos;re sprinting past a tapas bar in a floral kurti?”
+                  “Why does your live location say you&apos;re on a rooftop in Koramangala? You said the office had a server outage.”
                 </p>
               </div>
               <div className="border-2 border-[#FAF6E9] bg-white p-2 text-[#0D0D0D]">
@@ -99,8 +106,8 @@ export function MoreAspects() {
             <div className="flex flex-col gap-3">
               <span className={`${LABEL} text-[#002CE2]`}>Sworn affidavit</span>
               <h3 className="font-stamp text-2xl leading-7 uppercase">The witness stand.</h3>
-              <div className="grid grid-cols-2 gap-1">
-                {(["cat", "plant"] as const).map((k) => (
+              <div className="grid grid-cols-3 gap-1">
+                {(["cat", "plant", "watchman"] as const).map((k) => (
                   <button
                     key={k}
                     aria-pressed={who === k}
@@ -110,7 +117,7 @@ export function MoreAspects() {
                     }}
                     className={`${INK} ${LABEL} py-1 ${who === k ? "bg-[#0D0D0D] text-[#FAF6E9]" : "bg-[#EFE9D5]"}`}
                   >
-                    {k === "cat" ? "Black cat" : "Houseplant"}
+                    {k === "cat" ? "Black cat" : k === "plant" ? "Houseplant" : "Watchman"}
                   </button>
                 ))}
               </div>
@@ -157,7 +164,7 @@ export function MoreAspects() {
               </div>
               <p className={`${INK} bg-[#EFE9D5] p-2 text-[13px] leading-[18px]`}>
                 {aborted
-                  ? "Status: Uber cancelled. Cat locked the front door."
+                  ? "Status: Ola cancelled. Cat locked the front door."
                   : n === 4
                     ? "Status: Fully equipped to sprint past both dinner tables."
                     : "Status: Marginally dressed, wholly unprepared."}
@@ -195,7 +202,7 @@ const PLANS = [
   {
     name: "Jensen Enterprise",
     price: "Call a lawyer",
-    sub: "custom heartbreak at scale",
+    sub: "a relationship manager who also does your appraisal",
     perks: ["Dedicated excuse manager", "Multi-time-zone chaos", "Pre-packed suitcase by the front door"],
     cta: "Don’t do this",
     side: "b",
