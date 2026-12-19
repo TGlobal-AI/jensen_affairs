@@ -99,8 +99,11 @@ export default function Site() {
                 </div>
                 <div className="relative aspect-square w-full border-b-2 border-[#0D0D0D] bg-[#DFE0FF]">
                   <img
-                    src="/images/image_1.png"
+                    src="/images/image_1.webp"
                     alt="Jensen juggling two phones at his desk with the cat and houseplant watching"
+                    width={1024}
+                    height={1024}
+                    fetchPriority="high"
                     className="absolute inset-0 size-full object-cover"
                   />
                 </div>
@@ -219,8 +222,11 @@ export default function Site() {
             <div className="lg:col-span-5">
               <div className="brutal-shadow overflow-hidden bg-white">
                 <img
-                  src="/images/evidence-double-booked.png"
+                  src="/images/evidence-double-booked.webp"
                   alt="Jensen in a floral kurti sprinting between two dinner tables"
+                  width={1200}
+                  height={896}
+                  decoding="async"
                   className="aspect-[4/3] w-full border-b-2 border-[#0D0D0D] object-cover"
                   loading="lazy"
                 />
