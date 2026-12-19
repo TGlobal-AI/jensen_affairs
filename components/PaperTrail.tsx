@@ -2,22 +2,22 @@
 
 import { useEffect, useState } from "react";
 
-/* The paper trail: a UPI statement that confesses, an excuse generator, and a rotating Teams status. */
+/* The paper trail: a card statement that confesses, an excuse generator, and a rotating Teams status. */
 
 const INK = "border-2 border-[#0D0D0D]";
 const LABEL = "font-mono text-xs font-bold tracking-wider uppercase";
 
 const STATEMENT = [
-  { date: "02 DEC", to: "Candlelight Café", note: "Team lunch", amt: 2340, cat: "The team was two people. One of them was not on the team." },
-  { date: "05 DEC", to: "Ferns N Petals", note: "For mom", amt: 1299, cat: "Mom got nothing. Mom is allergic to roses. Mom has asked questions." },
-  { date: "09 DEC", to: "Swiggy · 2 orders", note: "Dinner", amt: 1180, cat: "Two paneer tikkas, two addresses, same minute. He was very hungry, he says." },
-  { date: "12 DEC", to: "Tanishq", note: "Client gift", amt: 18999, cat: "The client is a logistics company in Pune. They did not get earrings." },
-  { date: "14 DEC", to: "OYO Rooms", note: "Offsite", amt: 1499, cat: "The offsite was 4 km from the office, on a Sunday, for three hours." },
-  { date: "16 DEC", to: "Rapido", note: "Office", amt: 212, cat: "Pickup: Koramangala rooftop. Drop: a street near home, not home." },
+  { date: "02 DEC", to: "Candlelight Café", note: "Team lunch", amt: 84, cat: "The team was two people. One of them was not on the team." },
+  { date: "05 DEC", to: "Bloom & Co. Florist", note: "For mom", amt: 49, cat: "Mom got nothing. Mom is allergic to roses. Mom has asked questions." },
+  { date: "09 DEC", to: "Food delivery · 2 orders", note: "Dinner", amt: 62, cat: "Two pastas, two addresses, same minute. He was very hungry, he says." },
+  { date: "12 DEC", to: "Jewellery store", note: "Client gift", amt: 1299, cat: "The client is a logistics company. They did not get earrings." },
+  { date: "14 DEC", to: "City Hotel · 3 hrs", note: "Offsite", amt: 189, cat: "The offsite was 4 km from the office, on a Sunday, for three hours." },
+  { date: "16 DEC", to: "Ride share", note: "Office", amt: 23, cat: "Pickup: rooftop bar downtown. Drop: a street near home, not home." },
 ] as const;
 
-const PLACES = ["Stuck at Silk Board", "In the lift, no network", "At the client office in Whitefield", "In a war room on the 9th floor", "Parked outside, on a call", "At my cousin's mehendi"];
-const PEOPLE = ["with the US client", "with my manager's manager", "with the auditors", "with HR, don't ask", "with the vendor from Pune", "with the onsite team"];
+const PLACES = ["Stuck in traffic", "In the lift, no network", "At the client office across town", "In a war room on the 9th floor", "Parked outside, on a call", "At my cousin's engagement party"];
+const PEOPLE = ["with the US client", "with my manager's manager", "with the auditors", "with HR, don't ask", "with the vendor from Berlin", "with the onsite team"];
 const PROBLEMS = ["VPN is down.", "the prod server is on fire.", "appraisal forms are due tonight.", "the demo crashed twice.", "Jira has eaten my sprint.", "the Excel won't stop recalculating."];
 
 const STATUSES = [
@@ -29,7 +29,7 @@ const STATUSES = [
   { dot: "bg-[#8A8780]", text: "Out of office (out of excuses)" },
 ];
 
-const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const rupees = (n: number) => `$${n.toLocaleString("en-US")}`;
 const pick = <T,>(list: readonly T[], not?: T) => {
   const options = list.filter((x) => x !== not);
   return options[Math.floor(Math.random() * options.length)];
@@ -57,7 +57,7 @@ function UpiStatement() {
   return (
     <div className="brutal-shadow flex flex-col bg-white lg:col-span-7">
       <div className="flex items-center justify-between border-b-2 border-[#0D0D0D] bg-[#EFE9D5] px-4 py-3">
-        <span className={LABEL}>UPI statement · Dec · A/c XXXX4421</span>
+        <span className={LABEL}>Card statement · Dec · ****4421</span>
         <span className={`${INK} ${LABEL} bg-[#FFE600] px-2 py-0.5`}>Tap a line</span>
       </div>
       <ul className="divide-y-2 divide-[#0D0D0D]">
@@ -98,7 +98,7 @@ function ExcuseGenerator() {
   const [problem, setProblem] = useState(PROBLEMS[0]);
   const [count, setCount] = useState(0);
   const [copied, setCopied] = useState(false);
-  const [used, setUsed] = useState<string[]>(["In the lift, no network.", "At my cousin's mehendi with HR, don't ask."]);
+  const [used, setUsed] = useState<string[]>(["In the lift, no network.", "At my cousin's engagement party with HR, don't ask."]);
 
   const excuse = `${place} ${person}, and ${problem} Don't wait for dinner.`;
   const shuffle = () => {
@@ -123,7 +123,7 @@ function ExcuseGenerator() {
   return (
     <div className="brutal-shadow flex flex-col justify-between gap-5 bg-[#002CE2] p-6 text-white lg:col-span-5">
       <div className="flex flex-col gap-3">
-        <span className={`${LABEL} text-[#FFE600]`}>Excuse generator · Indian office edition</span>
+        <span className={`${LABEL} text-[#FFE600]`}>Excuse generator · Office edition</span>
         <h3 className="font-stamp text-3xl uppercase">One tap. One alibi.</h3>
         <div className={`${INK} bg-white p-4 text-[#0D0D0D]`}>
           <span className={`${LABEL} text-[#C81E1E]`}>Message to home · 9:47 PM</span>
@@ -165,7 +165,7 @@ export function PaperTrail() {
         <span className={`${LABEL} text-[#C81E1E]`}>Exhibit E · The paper trail</span>
         <h2 className="mt-1 font-stamp text-[28px] leading-8 uppercase lg:text-5xl lg:leading-[52px]">His bank statement is a diary.</h2>
         <p className="mt-3 max-w-2xl text-[#3D3B35]">
-          Jensen pays for everything by UPI and writes a note on every payment. He thinks the notes are an alibi. They are a confession.
+          Jensen pays for everything by phone and writes a note on every payment. He thinks the notes are an alibi. They are a confession.
         </p>
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <UpiStatement />

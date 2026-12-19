@@ -32,7 +32,7 @@ const TESTIMONY = {
     role: "Witness #03 · Building watchman",
     lines: [
       "“Sir left at 6:05. Sir told madam he left at 10. I have the register.”",
-      "“Two Swiggy riders came at 8:30. Same order. One was sent back to HSR.”",
+      "“Two delivery riders came at 8:30. Same order. One was sent to the other address.”",
     ],
   },
 } as const;
@@ -78,7 +78,7 @@ export function MoreAspects() {
               <div className="border-2 border-[#FAF6E9] bg-[#22211E] p-2">
                 <span className={`${LABEL} text-[#FFE600]`}>Date B · 8:42 PM</span>
                 <p className="mt-1 text-[13px] leading-[18px] font-bold">
-                  “Why does your live location say you&apos;re on a rooftop in Koramangala? You said the office had a server outage.”
+                  “Why does your live location say you&apos;re at a rooftop bar downtown? You said the office had a server outage.”
                 </p>
               </div>
               <div className="border-2 border-[#FAF6E9] bg-white p-2 text-[#0D0D0D]">
@@ -164,7 +164,7 @@ export function MoreAspects() {
               </div>
               <p className={`${INK} bg-[#EFE9D5] p-2 text-[13px] leading-[18px]`}>
                 {aborted
-                  ? "Status: Ola cancelled. Cat locked the front door."
+                  ? "Status: Ride cancelled. Cat locked the front door."
                   : n === 4
                     ? "Status: Fully equipped to sprint past both dinner tables."
                     : "Status: Marginally dressed, wholly unprepared."}

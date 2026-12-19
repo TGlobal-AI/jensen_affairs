@@ -14,19 +14,19 @@ type SubB = "hints" | "practice" | "quiz";
 
 const playbook = [
   ["RULE 01", "One calendar. Colour-coded.", "Work in blue, love life in red. If two reds touch, cancel one and blame “the Q4 server migration.”"],
-  ["RULE 02", "Names are a liability.", "Save her as “Ramesh Plumber”. Pray the tap at home never actually leaks."],
+  ["RULE 02", "Names are a liability.", "Save her as “Plumber Mike”. Pray the tap at home never actually leaks."],
   ["RULE 03", "Rotate your alibis.", "“Working late” expires after three uses a week. By Thursday you’re just staring at Excel in a parked car."],
-  ["RULE 04", "Go dark on WhatsApp.", "Blue ticks off. Last seen off. Location sharing off. Forget you’re still sharing live location with the family group."],
+  ["RULE 04", "Go dark on WhatsApp.", "Blue ticks off. Last seen off. Location sharing off. Forget you’re still sharing live location with the family group chat."],
   ["RULE 05", "Schedule the guilt.", "Tuesdays, 4:00 to 4:15pm. Accept the invite, feel awful, then return to stand-up."],
   ["RULE 06", "Archive everything.", "Archive the chat. Then archive the archive. Then explain why WhatsApp storage says 4.2 GB."],
 ] as const;
 
 const milestones = [
-  { year: "2009", era: "Early Delusion", title: "THE CANTEEN TABLE", summary: "Had chai with two people from two different floors, on the same tea break, at the same canteen. Called it “cross-team alignment”.", pr: "I wasn't double-booking. I was building bridges between departments.", cat: "He paid for one chai with a ₹500 note and waited twenty minutes for change. Nobody believed him.", sweat: "12%", alibi: "88%", phones: "1" },
-  { year: "2012", era: "Early Delusion", title: "THE DUAL-SIM PHONE", summary: "Discovered dual SIM. Labelled the second one “Work”. Used it to confirm a second Friday dinner three streets away.", pr: "Redundancy is the backbone of every mission-critical architecture.", cat: "Both SIMs rang during his cousin's sangeet. He blamed the network.", sweat: "38%", alibi: "64%", phones: "1+1" },
+  { year: "2009", era: "Early Delusion", title: "THE COFFEE MACHINE", summary: "Had coffee with two people from two different floors, on the same break, at the same coffee machine. Called it “cross-team alignment”.", pr: "I wasn't double-booking. I was building bridges between departments.", cat: "He carried two cups back to his desk and said the second one was for the plant. The plant does not drink coffee.", sweat: "12%", alibi: "88%", phones: "1" },
+  { year: "2012", era: "Early Delusion", title: "THE DUAL-SIM PHONE", summary: "Discovered dual SIM. Labelled the second one “Work”. Used it to confirm a second Friday dinner three streets away.", pr: "Redundancy is the backbone of every mission-critical architecture.", cat: "Both SIMs rang during his cousin's wedding toast. He blamed the network.", sweat: "38%", alibi: "64%", phones: "1+1" },
   { year: "2013", era: "Jacket Era", title: "BORROWED COTTON KURTI", summary: "Swapped stiff suits for breathable block-printed cotton, claiming it helped him debug servers at 11 PM.", pr: "It's not a disguise. It's high-airflow executive cotton.", cat: "The Kurti deserves a better owner.", sweat: "54%", alibi: "51%", phones: "2" },
   { year: "2018", era: "Jacket Era", title: "THE SHINY JACKET", summary: "Added a leather jacket and a pocket-sized excuse ledger. Both looked suspiciously overworked.", pr: "The jacket is for the commute. The ledger is strategic.", cat: "The suitcase is already at the door.", sweat: "71%", alibi: "43%", phones: "3" },
-  { year: "2022", era: "Peak Chaos", title: "THE DOUBLE SHAADI", summary: "Said yes to two weddings on the same muhurat, across town. Attended both. Ate at neither.", pr: "I was running a distributed blessings summit.", cat: "He was in the baraat photos of both weddings. Same kurti. Same sweat.", sweat: "88%", alibi: "19%", phones: "3" },
+  { year: "2022", era: "Peak Chaos", title: "THE DOUBLE WEDDING", summary: "Said yes to two weddings on the same Saturday, across town. Attended both. Ate at neither.", pr: "I was running a distributed blessings summit.", cat: "He is in the group photo of both weddings. Same kurti. Same sweat.", sweat: "88%", alibi: "19%", phones: "3" },
   { year: "2026", era: "Peak Chaos", title: "THE CAT KNOWS", summary: "Google Photos made a “Memories” reel of his year. With music. And shared it to the family album.", pr: "This is merely a high-availability relationship.", cat: "He is out of exits.", sweat: "94%", alibi: "6%", phones: "3" },
 ] as const;
 
@@ -91,7 +91,7 @@ export default function Site() {
                 <span className="mt-2 block text-[28px] sm:text-[36px] lg:text-[48px]">WE MAKE IT WORSE.</span>
               </h1>
               <p className="max-w-xl text-[15px] leading-6 text-[#3D3B35] sm:text-lg">
-                Jensen has a 9-to-9 job, two dinner reservations, and one Swiggy account that keeps delivering to both addresses. Pick a side: learn his terrible, sleep-deprived playbook—or help expose the next guy pulling this.
+                Jensen has a 9-to-9 job, two dinner reservations, and one food delivery account that keeps sending dinner to both addresses. Pick a side: learn his terrible, sleep-deprived playbook—or help expose the next guy pulling this.
               </p>
             </div>
             <div className="lg:col-span-5 lg:row-span-2 lg:row-start-1">
@@ -113,7 +113,7 @@ export default function Site() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:row-start-2">
                 <button onClick={() => selectSide("a")} className="brutal-shadow-sm flex min-h-36 flex-col justify-between bg-white p-5 text-left">
-                  <div><span className="font-mono text-xs font-bold uppercase text-[#002CE2]">SIDE A · BY TGLOBAL</span><b className="mt-1 block font-stamp text-2xl uppercase">BE JENSEN</b><span className="mt-2 block text-sm text-[#3D3B35]">Master the art of saying “stuck at Silk Board” from a café in Indiranagar.</span></div>
+                  <div><span className="font-mono text-xs font-bold uppercase text-[#002CE2]">SIDE A · BY TGLOBAL</span><b className="mt-1 block font-stamp text-2xl uppercase">BE JENSEN</b><span className="mt-2 block text-sm text-[#3D3B35]">Master the art of saying “stuck in traffic” from a café across town.</span></div>
                   <span className="mt-3 font-mono text-xs font-bold uppercase text-[#002CE2]">Learn the playbook →</span>
                 </button>
                 <button onClick={() => selectSide("b")} className="brutal-shadow-sm flex min-h-36 flex-col justify-between bg-white p-5 text-left">
@@ -161,7 +161,7 @@ export default function Site() {
               )}
               {subA === "dashboard" && (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {[["ALIBIS", "14", "3 contradict"], ["ANNIVERSARIES", "ALL", "including his own"], ["SWIGGY ADDRESSES", "2", "both saved as “Home”"], ["PHONES", "3", "one is for the cat"]].map(([a,b,c]) => (
+                  {[["ALIBIS", "14", "3 contradict"], ["ANNIVERSARIES", "ALL", "including his own"], ["DELIVERY ADDRESSES", "2", "both saved as “Home”"], ["PHONES", "3", "one is for the cat"]].map(([a,b,c]) => (
                     <div key={a} className="brutal-shadow-sm bg-white p-5"><span className="font-mono text-xs font-bold uppercase text-[#3D3B35]">{a}</span><b className="mt-2 block font-stamp text-5xl">{b}</b><span className="mt-1 block text-sm">{c}</span></div>
                   ))}
                 </div>
@@ -195,7 +195,7 @@ export default function Site() {
               {subB === "practice" && (
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="flex flex-col gap-3">
-                    {["Instagram says you viewed her story at 2:14 AM. Long meeting?", "Your Spotify Wrapped top song is “Tum Hi Ho”. You hate that song.", "Final hint. The next one comes with a slideshow."].map((text) => <button key={text} onClick={() => setPractice(`Delivered: “${text}” — He is sweating.`)} className="brutal-button bg-white p-4 text-left font-bold">{text} <span className="float-right text-[#C81E1E]">SEND →</span></button>)}
+                    {["Instagram says you viewed her story at 2:14 AM. Long meeting?", "Your Spotify Wrapped top song is a love ballad. You hate love ballads.", "Final hint. The next one comes with a slideshow."].map((text) => <button key={text} onClick={() => setPractice(`Delivered: “${text}” — He is sweating.`)} className="brutal-button bg-white p-4 text-left font-bold">{text} <span className="float-right text-[#C81E1E]">SEND →</span></button>)}
                   </div>
                   <div className="brutal-shadow bg-[#0D0D0D] p-6 text-white"><span className="font-mono text-xs font-bold uppercase text-[#FFE600]">UNKNOWN NUMBER · TODAY</span><p className="mt-4 text-xl font-bold">{practice}</p></div>
                 </div>
@@ -237,14 +237,14 @@ export default function Site() {
               <span className="font-mono text-xs font-bold uppercase text-[#C81E1E]">CASE FILE #0001 · ENTIRELY STAGED</span>
               <h2 className="mt-2 font-stamp text-4xl uppercase sm:text-5xl">THE EVIDENCE SO FAR.</h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-[#3D3B35]">
-                Every alibi leaves a paper trail. Here is what the houseplant photographed last Tuesday while Jensen said he was “stuck at Silk Board.”
+                Every alibi leaves a paper trail. Here is what the houseplant photographed last Tuesday while Jensen said he was “stuck in traffic.”
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {[
                   ["EXHIBIT A", "Two rooms. One “conference”.", "text-[#002CE2]"],
                   ["EXHIBIT B", "Table for two. Booked twice. Same night.", "text-[#C81E1E]"],
-                  ["EXHIBIT C", "The view from “working late” (a rooftop in Koramangala).", "text-[#002CE2]"],
-                  ["EXHIBIT D", "Paneer tikka to Whitefield. Paneer tikka to HSR. Same minute.", "text-[#C81E1E]"],
+                  ["EXHIBIT C", "The view from “working late” (a rooftop bar downtown).", "text-[#002CE2]"],
+                  ["EXHIBIT D", "Two dinners. Two delivery addresses. Same minute.", "text-[#C81E1E]"],
                 ].map(([label, text, tone]) => (
                   <article key={label} className="min-h-28 border-2 border-[#0D0D0D] bg-white p-4">
                     <span className={`font-mono text-xs font-bold uppercase ${tone}`}>{label}</span>
