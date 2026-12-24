@@ -438,3 +438,48 @@ input[type="range"] {
   transform: translate(4px, 4px);
   box-shadow: 0 0 0 #0d0d0d;
 }
+
+/* Landing page: palette and type of the first themed build, scoped so the
+   gallery, lock page and email keep the newer look. */
+.classic {
+  --ink: #111111;
+  --paper: #fffdf6;
+  --mist: #fff4dc;
+  --sky: #ffd6ea;
+  --azure: #2f4bff;
+  --navy: #111111;
+  --alarm: #ff3b2f;
+  --peri: #a8b6ff;
+  --accent: var(--azure);
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.classic[data-mode="dont"] {
+  --accent: var(--alarm);
+}
+.classic .h2x em,
+.classic .h2x .hl {
+  rotate: -2deg;
+}
+.classic .eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+@media (max-width: 1100px) {
+  .classic section[class*="py-24"] {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+  .classic .h2x {
+    font-size: clamp(2.7rem, 7.2vw, 5.6rem);
+  }
+  .classic .nb {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .classic .nb-lg {
+    box-shadow: 12px 12px 0 var(--ink);
+  }
+}
