@@ -246,6 +246,19 @@ export function Footer() {
           <JijiBaiLogo light className="text-3xl" />
         </a>
       </p>
+      <p className="mt-5">
+        <a
+          href="https://x.com/JensenAffairs"
+          target="_blank"
+          rel="noreferrer"
+          className="nb-press inline-flex items-center gap-2 bg-ink px-4 py-2 font-mono text-xs font-bold tracking-wider text-paper uppercase"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          Follow @JensenAffairs
+        </a>
+      </p>
       <p className="mx-auto mt-5 max-w-xl font-semibold">
         This is satire. Jensen is a fictional cartoon character and any resemblance to real
         persons, living or sweating, is coincidental. Hint emails go out only when a visitor

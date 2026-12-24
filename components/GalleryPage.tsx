@@ -226,7 +226,13 @@ export default function GalleryPage() {
               coincidental. Please don&apos;t be him.
             </p>
           </div>
-          <div className="flex shrink-0 gap-4">
+          <div className="flex shrink-0 flex-wrap gap-4">
+            <a href="https://x.com/JensenAffairs" target="_blank" rel="noreferrer" aria-label="Follow @JensenAffairs on X" className="brutal-button flex items-center gap-2 bg-[#0D0D0D] px-4 py-2 font-mono text-xs font-bold text-white uppercase">
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              @JensenAffairs
+            </a>
             <a href="https://tglobal.in" target="_blank" rel="noreferrer" aria-label="Visit tglobal.in" className="brutal-button flex items-center bg-[#002CE2] px-4 py-2 text-white">
               <TGlobalLogo className="text-2xl" />
             </a>
