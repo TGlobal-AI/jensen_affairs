@@ -21,11 +21,44 @@ function recent(log: number[] | undefined, windowMs: number, now: number) {
   return (log ?? []).filter((t) => now - t < windowMs);
 }
 
+// Text that looks like a web address, with or without a scheme: "evil.com/login", "www.x.in", "x dot com".
+const LINKISH = /(https?:\/\/|www\.)\S+|\b[a-z0-9-]+(\.|\s*[(\[]dot[)\]]\s*|\s+dot\s+)(com|net|org|io|in|co|me|ly|app|link|xyz|info|biz|site|online|shop|top|ru|cn|uk|us|ai|gg|to|cc|tk|club|live)\b/i;
+
+// Behind a proxy (Render) the real client address is the last entry the proxy appended.
+// The first entries come from the client and can be forged.
+function clientAddress(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (!forwarded) return "unknown";
+  const parts = forwarded.split(",").map((s) => s.trim()).filter(Boolean);
+  return parts[parts.length - 1] ?? "unknown";
+}
+
+function sameOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  const allowed = new Set<string>();
+  try {
+    if (process.env.SITE_URL) allowed.add(new URL(process.env.SITE_URL).origin);
+  } catch {
+    /* a malformed SITE_URL just falls back to the Host header */
+  }
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  if (host) {
+    allowed.add(`https://${host}`);
+    allowed.add(`http://${host}`);
+  }
+  return allowed.has(origin);
+}
+
 function fail(status: number, error: string, message: string) {
   return Response.json({ ok: false, error, message }, { status });
 }
 
 export async function POST(request: Request) {
+  if (!(request.headers.get("content-type") ?? "").includes("application/json") || !sameOrigin(request)) {
+    return fail(403, "forbidden", "Send hints from the site itself.");
+  }
+
   let data: { to?: unknown; text?: unknown; website?: unknown };
   try {
     data = await request.json();
@@ -50,7 +83,7 @@ export async function POST(request: Request) {
   if (!text || text.length > MAX) {
     return fail(400, "bad_text", `Write a hint of up to ${MAX} characters.`);
   }
-  if (/(https?:\/\/|www\.)\S+/i.test(text)) {
+  if (LINKISH.test(text)) {
     return fail(400, "no_links", "Hints cannot contain links.");
   }
 
@@ -61,7 +94,7 @@ export async function POST(request: Request) {
   }
 
   const now = Date.now();
-  const sender = (request.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  const sender = clientAddress(request);
   const senderLog = recent(bySender.get(sender), HOUR, now);
   const recipientLog = recent(byRecipient.get(to), DAY, now);
   siteLog = recent(siteLog, DAY, now);
@@ -75,6 +108,17 @@ export async function POST(request: Request) {
   if (siteLog.length >= SITE_PER_DAY) {
     return fail(429, "daily_cap", "We have sent all of today's hints. Come back tomorrow.");
   }
+
+  // Reserve the slots before the slow send, so parallel requests cannot all slip under the caps.
+  bySender.set(sender, [...senderLog, now]);
+  byRecipient.set(to, [...recipientLog, now]);
+  siteLog.push(now);
+  const release = () => {
+    bySender.set(sender, (bySender.get(sender) ?? []).filter((t) => t !== now));
+    byRecipient.set(to, (byRecipient.get(to) ?? []).filter((t) => t !== now));
+    const i = siteLog.indexOf(now);
+    if (i !== -1) siteLog.splice(i, 1);
+  };
 
   // Behind a proxy the request origin is internal, so the public address comes from SITE_URL.
   const site = process.env.SITE_URL ?? "https://jensen-affairs.onrender.com";
@@ -95,16 +139,15 @@ export async function POST(request: Request) {
       }),
     });
   } catch {
+    release();
     return fail(502, "send_failed", "The email did not go out. Try again in a minute.");
   }
 
   if (!res.ok) {
+    release();
     console.error("hint email rejected", res.status, await res.text().catch(() => ""));
     return fail(502, "send_failed", "The email did not go out. Try again in a minute.");
   }
 
-  bySender.set(sender, [...senderLog, now]);
-  byRecipient.set(to, [...recipientLog, now]);
-  siteLog.push(now);
   return Response.json({ ok: true });
 }

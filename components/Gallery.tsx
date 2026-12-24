@@ -1,7 +1,5 @@
-"use client";
+// Data for the Kurti Gallery page.
 
-import { useState } from "react";
-import { JijiBaiLogo } from "./Extras";
 import type { Mood, Outfit } from "./three/kit";
 
 /* The Kurti Lookbook: four sightings of cartoon Jensen hiding in kurtis. */
@@ -29,7 +27,7 @@ export const EXHIBITS: {
     where: "Office desk",
     badge: "100% fictional",
     title: "Indigo floral two-phone kurti",
-    image: "/images/image_1.png",
+    image: "/images/image_1.webp",
     sweat: 74,
     mood: "panic",
     outfit: { body: 0x27306b, trim: 0xc81e1e, flower: 0xff5a4f },
@@ -49,7 +47,7 @@ export const EXHIBITS: {
     where: "All-hands meeting",
     badge: "High airflow",
     title: "Mustard big-meeting kurti",
-    image: "/images/image_2.png",
+    image: "/images/image_2.webp",
     sweat: 89,
     mood: "smug",
     outfit: { body: 0xe8b923, trim: 0x2f4bff, flower: 0x2f4bff },
@@ -69,7 +67,7 @@ export const EXHIBITS: {
     where: "Two-dinner sprint",
     badge: "Busted at 8:14 pm",
     title: "Double-table cardio kurti",
-    image: "/images/image_3.png",
+    image: "/images/image_3.webp",
     sweat: 96,
     mood: "panic",
     outfit: { body: 0x167a78, trim: 0xfff1d0, flower: 0xff8a3d },
@@ -89,7 +87,7 @@ export const EXHIBITS: {
     where: "Boutique trunk show",
     badge: "Stealth mode",
     title: "Crimson embroidered hideaway",
-    image: "/images/image_4.png",
+    image: "/images/image_4.webp",
     sweat: 81,
     mood: "idle",
     outfit: { body: 0xa3192b, trim: 0xfff1d0, flower: 0xfff1d0 },
@@ -129,186 +127,3 @@ export const CLAIMS = [
   },
 ];
 
-export function KurtiGallery() {
-  const [filter, setFilter] = useState<"all" | Cat>("all");
-  const [active, setActive] = useState("01");
-  const [hover, setHover] = useState<string | null>(null);
-  const [roastAt, setRoastAt] = useState<Record<string, number>>({});
-  const [roasted, setRoasted] = useState(0);
-
-  const shown = EXHIBITS.filter((e) => filter === "all" || e.cat === filter);
-  const onStage = EXHIBITS.find((e) => e.id === (hover ?? active))!;
-  const roast = (id: string) => {
-    setRoasted((n) => n + 1);
-    setRoastAt((r) => ({ ...r, [id]: ((r[id] ?? 0) + 1) % 3 }));
-  };
-
-  return (
-    <section id="kurti" className="scroll-mt-16 border-b-[3px] border-ink bg-mist py-24">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="reveal flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-3xl">
-            <p className="tag-dont">Don&apos;t be Jensen by JIJI BAI · The kurti lookbook</p>
-            <h2 className="h2x mt-3">
-              Jensen&apos;s alibi <em>wardrobe.</em>
-            </h2>
-            <p className="lede mt-4">
-              Four sightings of our cartoon Jensen in JIJI BAI-style kurtis, each one worn to
-              juggle two calendars, dodge a question or hide behind a rack. Pick one to put him in
-              it.
-            </p>
-          </div>
-          <div className="nb w-full bg-paper p-5 sm:w-64">
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-mono text-xs font-bold text-alarm uppercase">Wardrobe audit</span>
-              <span className="border-[3px] border-ink bg-hi px-2 py-0.5 font-mono text-xs font-bold uppercase">
-                4 exhibits
-              </span>
-            </div>
-            <div className="mt-3 flex items-baseline justify-between border-t-[3px] border-ink pt-2">
-              <span className="font-mono text-xs font-bold uppercase">Fits roasted</span>
-              <span className="font-stamp text-5xl text-alarm tabular-nums" aria-live="polite">
-                {roasted}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div role="tablist" aria-label="Filter the exhibits" className="reveal mt-10 flex flex-wrap gap-3">
-          {FILTERS.map((f) => {
-            const n = f.key === "all" ? EXHIBITS.length : EXHIBITS.filter((e) => e.cat === f.key).length;
-            const on = filter === f.key;
-            return (
-              <button
-                key={f.key}
-                role="tab"
-                aria-selected={on}
-                onClick={() => {
-                  setFilter(f.key);
-                  const first = EXHIBITS.find((e) => f.key === "all" || e.cat === f.key)!;
-                  if (f.key !== "all" && EXHIBITS.find((e) => e.id === active)!.cat !== f.key) setActive(first.id);
-                }}
-                className={`nb-press px-4 py-2 font-mono text-sm font-bold uppercase ${
-                  on ? "bg-azure text-paper" : "bg-paper"
-                }`}
-              >
-                {f.label} ({n})
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="reveal mt-8 grid gap-6 lg:grid-cols-[1fr_1.05fr]">
-          <ul className="grid content-start gap-4 sm:grid-cols-2" onMouseLeave={() => setHover(null)}>
-            {shown.map((e) => {
-              const on = active === e.id;
-              return (
-                <li key={e.id}>
-                  <article className={`nb flex h-full flex-col ${on ? "bg-hi" : "bg-paper"}`}>
-                    <button
-                      onClick={() => setActive(e.id)}
-                      onMouseEnter={() => setHover(e.id)}
-                      onFocus={() => setHover(e.id)}
-                      onBlur={() => setHover(null)}
-                      aria-pressed={on}
-                      className="flex flex-1 flex-col p-4 text-left"
-                    >
-                      <span className="flex items-center justify-between gap-2 font-mono text-[11px] font-bold uppercase">
-                        <span>
-                          Exhibit {e.id} · {e.where}
-                        </span>
-                        <Swatch o={e.outfit} />
-                      </span>
-                      <img
-                        src={e.image}
-                        alt={e.title}
-                        loading="lazy"
-                        className="mt-3 aspect-square w-full border-[3px] border-ink object-cover"
-                      />
-                      <span className="mt-3 block font-stamp text-2xl leading-tight uppercase">{e.title}</span>
-                      <span className="mt-2 block text-sm leading-snug font-semibold">{e.blurb}</span>
-                      <span className="mt-3 inline-block self-start border-[3px] border-ink bg-paper px-2 py-0.5 font-mono text-xs font-bold uppercase">
-                        Sweat: {e.sweat}%
-                      </span>
-                    </button>
-                    <div className="border-t-[3px] border-ink p-4">
-                      <p className="font-mono text-[11px] font-bold text-alarm uppercase">Cat verdict</p>
-                      <p className="mt-1 text-sm font-semibold" aria-live="polite">
-                        “{e.roasts[roastAt[e.id] ?? 0]}”
-                      </p>
-                      <button onClick={() => roast(e.id)} className="nb-btn mt-3 bg-alarm px-3 py-1.5 text-base text-paper">
-                        Roast this fit
-                      </button>
-                    </div>
-                  </article>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="nb-lg self-start overflow-hidden bg-paper lg:sticky lg:top-24">
-            <div className="flex items-center justify-between border-b-[3px] border-ink bg-ink px-4 py-2 font-mono text-xs font-bold text-paper uppercase">
-              <span>
-                Exhibit {onStage.id} · {onStage.where}
-              </span>
-              <span className="bg-hi px-2 py-0.5 text-ink">{onStage.badge}</span>
-            </div>
-            <div className="dots relative h-[340px] bg-peri">
-              <img
-                src={onStage.image}
-                alt={onStage.title}
-                className="absolute inset-0 size-full object-contain"
-              />
-              <span className="absolute bottom-3 left-3 border-[3px] border-ink bg-hi px-2 py-1 font-mono text-[11px] font-bold uppercase">
-                Now wearing: {onStage.title}
-              </span>
-            </div>
-            <div className="border-t-[3px] border-ink p-5">
-              <p className="font-mono text-[11px] font-bold text-azure uppercase">His official alibi</p>
-              <p className="mt-1 text-lg font-bold">{onStage.excuse}</p>
-              <p className="mt-3 border-t-[3px] border-ink pt-3 font-mono text-[11px] font-bold text-alarm uppercase">
-                Fabric &amp; sweat spec
-              </p>
-              <p className="mt-1 text-sm font-semibold">{onStage.spec}</p>
-              <a
-                href="https://jijibai.com"
-                target="_blank"
-                rel="noreferrer"
-                className="nb-btn mt-4 flex items-center justify-center gap-2 bg-paper px-4 py-2.5 text-lg"
-              >
-                Shop real kurtis at <JijiBaiLogo className="text-lg" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-16">
-          <p className="reveal font-mono text-xs font-bold text-alarm uppercase">JIJI BAI field notes</p>
-          <h3 className="reveal mt-2 font-stamp text-4xl uppercase sm:text-5xl">What he claims vs. reality</h3>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {CLAIMS.map((c) => (
-              <div key={c.tag} className="reveal nb bg-paper p-5">
-                <p className="font-mono text-[11px] font-bold text-azure uppercase">{c.tag}</p>
-                <p className="mt-2 text-xl font-bold">{c.claim}</p>
-                <p className="mt-2 text-sm font-semibold">
-                  <b>Reality:</b> {c.truth}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Swatch({ o }: { o: NonNullable<Outfit> }) {
-  const hex = (n: number) => `#${n.toString(16).padStart(6, "0")}`;
-  return (
-    <span className="flex shrink-0 border-2 border-ink" aria-hidden>
-      {[o.body, o.trim, o.flower].map((c, i) => (
-        <span key={i} className="size-3.5" style={{ background: hex(c) }} />
-      ))}
-    </span>
-  );
-}
