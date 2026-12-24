@@ -1,0 +1,26 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": "cf-worker.ts",
+	"name": "jensen-affairs",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS",
+		// Send everything through the password gate first, except build files and the
+		// logos the hint email loads.
+		"run_worker_first": ["/*", "!/_next/static/*", "!/brand/*", "!/favicon.ico"]
+	},
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "jensen-affairs"
+		}
+	],
+	"kv_namespaces": [
+		// Holds the hint and password-try limits. Wrangler creates it on the first deploy.
+		{ "binding": "LIMITS" }
+	],
+	"observability": { "enabled": true }
+}

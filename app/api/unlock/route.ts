@@ -1,12 +1,10 @@
 // Checks the site password and sets the gate cookie.
 
 import { GATE_COOKIE, GATE_DAYS, gateToken, sameText } from "@/lib/gate";
+import { clear, countRecent, record } from "@/lib/limits";
 
 const WINDOW = 10 * 60 * 1000;
 const TRIES = 8;
-
-// In-memory limit on wrong guesses: enough for one small instance, reset on restart.
-const tries = new Map<string, number[]>();
 
 function fail(status: number, error: string, message: string) {
   return Response.json({ ok: false, error, message }, { status });
@@ -18,10 +16,11 @@ export async function POST(request: Request) {
     return fail(503, "not_configured", "The site is not open yet.");
   }
 
-  const who = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  const now = Date.now();
-  const log = (tries.get(who) ?? []).filter((t) => now - t < WINDOW);
-  if (log.length >= TRIES) {
+  const who =
+    (request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for"))?.split(",")[0].trim() ||
+    "unknown";
+  const triesKey = `unlock:${who}`;
+  if ((await countRecent(triesKey, WINDOW)) >= TRIES) {
     return fail(429, "too_many", "Too many tries. Wait ten minutes.");
   }
 
@@ -34,12 +33,11 @@ export async function POST(request: Request) {
   }
 
   if (!given || given.length > 200 || !sameText(given, password)) {
-    log.push(now);
-    tries.set(who, log);
+    await record(triesKey, WINDOW);
     return fail(401, "wrong", "Wrong password.");
   }
 
-  tries.delete(who);
+  await clear(triesKey);
   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   return Response.json(
     { ok: true },
