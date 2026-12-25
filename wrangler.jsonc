@@ -1,12 +1,15 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": "cf-worker.ts",
+	"main": ".open-next/worker.js",
 	"name": "jensen-affairs",
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS",
+		// Required with run_worker_first: files are served only at their exact path.
+		"html_handling": "none",
+		"not_found_handling": "none",
 		// Send everything through the password gate first, except build files and the
 		// logos the hint email loads.
 		"run_worker_first": ["/*", "!/_next/static/*", "!/brand/*", "!/favicon.ico"]
