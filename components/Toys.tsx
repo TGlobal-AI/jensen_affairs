@@ -243,9 +243,9 @@ export function RiskCalc() {
         : result < 45
           ? "The cat has started watching you."
           : result < 70
-            ? "Your mum has “a feeling”."
+            ? "Your mum just made a WhatsApp group called “Family Discussion”."
             : result < 90
-              ? "The group chat knows."
+              ? "The office group has a new sticker. It’s your face."
               : "The houseplant is drafting a statement.";
 
   return (
