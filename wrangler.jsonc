@@ -2,6 +2,8 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "jensen-affairs",
+	// Keep the variables set in the Cloudflare dashboard (such as SITE_OPEN) on every deploy.
+	"keep_vars": true,
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
