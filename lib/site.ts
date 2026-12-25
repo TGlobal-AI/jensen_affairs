@@ -18,4 +18,4 @@ export const SHARE_IMAGE = {
 
 // Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). It is public: it shows in the page source.
 // Leave empty to keep Google Analytics off.
-export const GA_ID = "";
+export const GA_ID = "G-MQPCWXZCQK";
