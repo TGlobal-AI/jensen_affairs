@@ -113,7 +113,7 @@ export function Dashboard() {
 
 export function Calculator() {
   return (
-    <section className="border-b-[3px] border-ink bg-pink py-24 text-navy">
+    <section id="calculator" className="scroll-mt-16 border-b-[3px] border-ink bg-pink py-24 text-navy">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
         <div className="reveal">
           <p className="eyebrow">
@@ -281,7 +281,7 @@ export function Quiz() {
   const rank = RANKS.find((r) => score <= r.max) ?? RANKS[RANKS.length - 1];
 
   return (
-    <section className="border-b-[3px] border-ink bg-lime py-24 text-navy">
+    <section id="quiz" className="scroll-mt-16 border-b-[3px] border-ink bg-lime py-24 text-navy">
       <div className="mx-auto max-w-3xl px-5 text-center">
         <p className="reveal eyebrow">
           A dramatic five-question quiz

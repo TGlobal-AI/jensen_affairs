@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link from "next/link";
 import { Calculator, Dashboard, HintMachine, Quiz } from "./Toys";
 import { HintCards } from "../Toys";
 import { JijiBaiLogo, Partner, TGlobalLogo } from "../Extras";
 import { Evidence, FAQ, Footer, Press, Pricing, Toasts } from "./Extras";
+import SiteHeader from "../SiteHeader";
 
 export type Mode = "neutral" | "be" | "dont";
 
@@ -156,38 +156,8 @@ export default function Site() {
         </div>
       </div>
 
-      {/* nav */}
-      <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-paper">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
-          <a href="#home" className="font-stamp text-2xl tracking-wide uppercase">
-            Jensen{" "}
-            <span className="inline-block -rotate-3 border-[3px] border-ink bg-pink px-1.5">
-              Affairs
-            </span>
-          </a>
-          <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase">
-            <Link href="/kurti-gallery" className="nb-press bg-hi px-3 py-2">
-              Kurti Gallery
-            </Link>
-            <button
-              onClick={() => choose("be")}
-              onPointerEnter={() => setHover("be")}
-              onPointerLeave={() => setHover(null)}
-              className={`nb-press px-3 py-2 ${mode === "be" ? "bg-azure text-paper" : "bg-paper"}`}
-            >
-              Be Jensen
-            </button>
-            <button
-              onClick={() => choose("dont")}
-              onPointerEnter={() => setHover("dont")}
-              onPointerLeave={() => setHover(null)}
-              className={`nb-press px-3 py-2 ${mode === "dont" ? "bg-alarm text-paper" : "bg-paper"}`}
-            >
-              Don&apos;t
-            </button>
-          </div>
-        </div>
-      </header>
+      {/* nav: shared with the Kurti Gallery */}
+      <SiteHeader page="home" onChoose={choose} onHover={setHover} />
 
       {/* hero */}
       <section id="home" className="relative overflow-hidden border-b-[3px] border-ink bg-mist">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { JijiBaiLogo, TGlobalLogo } from "./Extras";
+import SiteHeader from "./SiteHeader";
 import { CLAIMS, EXHIBITS, FILTERS, type Cat } from "./Gallery";
 
 /* The Kurti Gallery as its own page, following the Stitch gallery frames. */
@@ -43,29 +44,7 @@ export default function GalleryPage() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b-2 border-[#0D0D0D] bg-[#FAF6E9]">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 lg:px-6">
-          <Link href="/" className={`${INK} bg-[#FFE600] px-2 py-1 font-stamp text-xl uppercase sm:text-2xl`}>
-            Jensen Affairs
-          </Link>
-          <nav aria-label="Primary" className="hidden items-center gap-6 font-mono text-sm font-bold uppercase lg:flex">
-            <Link href="/#workspace" className="hover:underline">Side A / B</Link>
-            <Link href="/#evidence" className="hover:underline">Case File</Link>
-            <a href="#gallery-grid" aria-current="page" className="text-[#002CE2] underline decoration-2 underline-offset-4">
-              Kurti Gallery
-            </a>
-            <a href="#cat-audit" className="hover:underline">Cat Audit</a>
-          </nav>
-          <div className="flex gap-2">
-            <Link href="/#workspace" className="brutal-button bg-[#002CE2] px-3 py-2 font-mono text-xs font-bold text-white uppercase">
-              Be Jensen
-            </Link>
-            <Link href="/#workspace" className="brutal-button bg-[#C81E1E] px-3 py-2 font-mono text-xs font-bold text-white uppercase">
-              Don&apos;t
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader page="gallery" />
 
       <main>
         <section className="mx-auto max-w-[1200px] border-b-2 border-[#0D0D0D] px-4 py-10 lg:px-6 lg:py-12">

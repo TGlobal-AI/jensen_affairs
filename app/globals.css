@@ -483,3 +483,29 @@ input[type="range"] {
     box-shadow: 12px 12px 0 var(--ink);
   }
 }
+
+/* Shared site header. The landing page swaps the font variables for its own
+   look, so the header keeps a copy of the site-wide mono font to look the
+   same on every page. */
+body {
+  --font-site-mono: var(--font-spacemono);
+}
+.site-mono {
+  font-family: var(--font-site-mono), ui-monospace, monospace;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Jump targets stop just below the sticky header. Below the wide layout the
+   header has a second row of section links, so they need more room. */
+[id][class*="scroll-mt-"] {
+  scroll-margin-top: 4.5rem;
+}
+@media (max-width: 1279px) {
+  [id][class*="scroll-mt-"] {
+    scroll-margin-top: 7rem;
+  }
+}

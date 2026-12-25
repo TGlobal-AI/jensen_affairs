@@ -131,7 +131,7 @@ const TIERS = [
 export function Pricing() {
   const [nope, setNope] = useState<string | null>(null);
   return (
-    <section className="relative overflow-hidden border-b-[3px] border-ink bg-peri py-24">
+    <section id="pricing" className="relative scroll-mt-16 overflow-hidden border-b-[3px] border-ink bg-peri py-24">
       <div className="mx-auto max-w-6xl px-5">
         <div className="reveal text-center">
           <p className="eyebrow">Pricing</p>
@@ -190,7 +190,7 @@ const FAQS = [
 
 export function FAQ() {
   return (
-    <section className="border-b-[3px] border-ink bg-mist py-24 text-navy">
+    <section id="faq" className="scroll-mt-16 border-b-[3px] border-ink bg-mist py-24 text-navy">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 className="reveal h2x">
