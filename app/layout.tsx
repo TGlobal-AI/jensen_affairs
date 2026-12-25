@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Lexend, Spline_Sans_Mono } from "next/font/google";
+import Analytics from "@/components/Analytics";
+import { GA_ID, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TAGLINE, X_HANDLE } from "@/lib/site";
 import "./globals.css";
 
 const display = Lexend({
@@ -19,11 +21,33 @@ const stamp = Anton({
   weight: "400",
 });
 
+const title = `${SITE_NAME} — ${SITE_TAGLINE}`;
+
 export const metadata: Metadata = {
-  title: "Jensen Affairs — Your love life is complicated. We make it worse.",
-  description:
-    "A deeply unserious parody. Be Jensen, or don't be Jensen. Jensen is a fictional character.",
+  metadataBase: new URL(SITE_ORIGIN),
+  title,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: X_HANDLE,
+    creator: X_HANDLE,
+    title,
+    description: SITE_DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
 };
+
+export const viewport: Viewport = { themeColor: "#fff4dc" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -31,7 +55,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${body.variable} ${stamp.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        {GA_ID && <Analytics gaId={GA_ID} />}
+      </body>
     </html>
   );
 }

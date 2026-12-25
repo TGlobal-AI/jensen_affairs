@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Scene, { Tilt } from "./Scene";
+import { track } from "@/lib/track";
 
 /* ----------------------------------------------------------------- Playbook */
 
@@ -231,6 +232,7 @@ export function RiskCalc() {
     const risk = Math.max(3, Math.min(99, Math.round(raw)));
     setResult(risk);
     setRattle((n) => n + 1);
+    track("calculator_used", { risk });
   };
 
   const verdict =
@@ -407,6 +409,7 @@ export function HintSender() {
     try {
       await navigator.clipboard.writeText(msg);
       setCopied(true);
+      track("hint_text_copied");
       setTimeout(() => setCopied(false), 1800);
     } catch {
       /* clipboard blocked: the text is on screen to copy by hand */
@@ -428,6 +431,7 @@ export function HintSender() {
       const out = await res.json().catch(() => null);
       if (res.ok && out?.ok) {
         setNote({ ok: true, text: "Sent. They will find it in their inbox." });
+        track("hint_email_sent");
         setTo("");
       } else {
         setNote({ ok: false, text: out?.message ?? "The email did not go out. Try again in a minute." });

@@ -4,8 +4,22 @@ import { GATE_COOKIE, gateToken, sameText } from "@/lib/gate";
 
 // Every page and API route sits behind the password gate.
 // In production the site stays locked until SITE_PASSWORD is set.
+// Setting SITE_OPEN=true on the host takes the gate off for everyone;
+// removing it (or any other value) puts the gate back.
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  // One address for search engines: www goes to the bare domain.
+  const host = request.headers.get("host") ?? "";
+  if (host.startsWith("www.")) {
+    return NextResponse.redirect(`https://${host.slice(4)}${pathname}${search}`, 308);
+  }
+
+  if (process.env.SITE_OPEN === "true") {
+    if (pathname === "/unlock") return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.next();
+  }
+
   if (pathname === "/unlock" || pathname === "/api/unlock") return NextResponse.next();
 
   const password = process.env.SITE_PASSWORD;
