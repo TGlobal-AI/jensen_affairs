@@ -369,6 +369,7 @@ const CARDS = [
 
 const SIGN_OFF = " Don't be Jensen.";
 const MAX = 300;
+const SMS_SIGNATURE = "\n\nSent via jensenaffairs.com";
 
 const SIGNS = [
   "Phone lives face down, on silent, in another room.",
@@ -404,7 +405,8 @@ export function HintSender() {
   };
 
   const msg = text.trim();
-  const body = encodeURIComponent(msg);
+  // The SMS goes from the visitor's own phone, so it says where the hint came from.
+  const body = encodeURIComponent(`${msg}${SMS_SIGNATURE}`);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(msg);
